@@ -1,0 +1,18 @@
+# Dependencias y compilación
+node_modules/
+dist/
+public/fotos-web/
+
+# Fotos originales y selección local (nunca se suben al repositorio)
+fotos andre/
+fotos andre 2/
+fotos andre 3/
+seleccion/
+seleccion*.json
+fotos-originales/
+fotos-originales-timba/
+
+# Sistema y archivos locales
+.DS_Store
+Thumbs.db
+*.local

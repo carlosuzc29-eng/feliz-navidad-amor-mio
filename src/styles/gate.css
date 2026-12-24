@@ -1,0 +1,348 @@
+@layer scenes {
+  /* =========================================================
+   * PORTADA: cuenta regresiva hasta Navidad
+   * ========================================================= */
+  .gate-open {
+    overflow: hidden;
+  }
+
+  .gate-open .confetti-canvas {
+    z-index: 70;
+  }
+
+  .gate {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: clamp(12px, 3svh, 32px);
+    padding: clamp(20px, 5svh, 56px) var(--space-gutter) clamp(24px, 5svh, 56px);
+    background-color: var(--surface-off);
+    color: var(--text-body);
+    text-align: center;
+    overflow: hidden auto;
+  }
+
+  .gate__tree {
+    position: relative;
+    z-index: 3;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 200px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .gate-tree {
+    block-size: 100%;
+    inline-size: auto;
+    max-inline-size: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gate-tree__cable,
+  .gate-tree__base,
+  .gate-tree__thread {
+    stroke: var(--color-gold);
+    stroke-width: 2.25;
+  }
+
+  .gate-tree__thread--draw {
+    stroke-dasharray: 1;
+    animation: gate-draw 2.4s var(--ease-in-out) both;
+  }
+
+  @keyframes gate-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .gate-tree__star-shape {
+    fill: var(--surface-off);
+    stroke: var(--color-gold);
+    stroke-width: 2.5;
+    transition: fill 0.3s ease;
+  }
+
+  .gate-tree__rays {
+    stroke: var(--color-gold);
+    stroke-width: 2.5;
+    opacity: 0;
+    transform: scale(0.6);
+    transform-origin: 200px 46px;
+    transition:
+      opacity 0.3s ease,
+      transform 0.6s var(--ease-out);
+  }
+
+  .gate-tree__spark {
+    fill: var(--color-cream);
+    opacity: 0;
+  }
+
+  .gate-light__dot {
+    fill: var(--surface-off);
+    stroke: var(--border-soft);
+    stroke-width: 2;
+    transition:
+      fill 0.3s ease,
+      stroke 0.3s ease;
+  }
+
+  .gate-light__halo {
+    fill: var(--color-gold-glow);
+    opacity: 0;
+    transform: scale(0.3);
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s var(--ease-out);
+  }
+
+  .gate-light[data-on='true'] .gate-light__dot {
+    fill: var(--color-gold);
+    stroke: var(--color-gold);
+  }
+
+  .gate-light--cream[data-on='true'] .gate-light__dot {
+    fill: var(--color-cream);
+    stroke: var(--color-cream);
+  }
+
+  .gate-light[data-on='true'] .gate-light__halo {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-cascade] .gate-light > * {
+    transition-delay: calc(var(--i) * 14ms);
+  }
+
+  .gate-tree[data-complete] .gate-tree__star-shape {
+    fill: var(--color-gold);
+  }
+
+  .gate-tree[data-complete] .gate-tree__rays {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gate-tree[data-complete] .gate-light {
+    animation: gate-wave 0.7s ease-in-out calc(var(--i) * 12ms) 2;
+  }
+
+  @keyframes gate-wave {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  .gate__panel {
+    position: relative;
+    z-index: 3;
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gate[data-fase='espera'] .gate__panel > * {
+    animation: rv-rise 0.9s var(--ease-out) both;
+  }
+
+  .gate[data-fase='espera'] .gate__panel > :nth-child(2) { animation-delay: 0.12s; }
+  .gate[data-fase='espera'] .gate__panel > :nth-child(3) { animation-delay: 0.24s; }
+  .gate[data-fase='espera'] .gate__panel > :nth-child(4) { animation-delay: 0.36s; }
+
+  .gate__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(34px, 9.4vw, 72px);
+    line-height: 1.1;
+    color: var(--color-gold);
+  }
+
+  .gate__message {
+    margin-block-start: var(--space-8);
+    max-inline-size: 34ch;
+    font-size: var(--text-message-lg);
+    text-wrap: balance;
+  }
+
+  .gate__stage {
+    margin-block-start: clamp(12px, 3svh, 36px);
+    display: grid;
+    place-items: center;
+  }
+
+  .gate__stage > * {
+    grid-area: 1 / 1;
+  }
+
+  .gate__clock {
+    --cifra: min(29vw, 18svh, 190px);
+    display: flex;
+    gap: calc(var(--cifra) * 0.24);
+  }
+
+  .gate__clock[data-dias='true'] {
+    --cifra: min(18.4vw, 17svh, 160px);
+  }
+
+  .gate__unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .gate__number {
+    display: flex;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--cifra);
+    line-height: 1;
+    color: var(--color-gold);
+  }
+
+  .gate-digit {
+    display: grid;
+    inline-size: 0.49em;
+    block-size: 1.12em;
+    place-items: center;
+    overflow: clip;
+  }
+
+  .gate-digit > span {
+    grid-area: 1 / 1;
+  }
+
+  .gate__label {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .gate__note {
+    margin-block-start: clamp(10px, 2.4svh, 28px);
+    font-size: 1rem;
+    max-inline-size: 36ch;
+    text-wrap: balance;
+  }
+
+  .gate__loading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(26px, 6vw, 40px);
+    line-height: 1.2;
+    color: var(--color-gold);
+  }
+
+  /* Últimos diez segundos: solo queda el número */
+  .gate__clock,
+  .gate__title,
+  .gate__message,
+  .gate__note {
+    transition: opacity 0.4s ease;
+  }
+
+  .gate__last {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: min(44vw, 30svh, 340px);
+    line-height: 1;
+    color: var(--color-cream);
+    margin-block: -0.4em;
+  }
+
+  .gate[data-fase='final'] :is(.gate__clock, .gate__title, .gate__message, .gate__note),
+  .gate[data-fase='llegada'] .gate__panel {
+    animation: none;
+    opacity: 0;
+  }
+
+  .gate__light {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-20);
+    padding-inline: var(--space-gutter);
+    background-color: var(--color-gold);
+    color: var(--text-on-gold);
+  }
+
+  .gate__arrival {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: min(21vw, 34svh, 260px);
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+    animation: gate-arrival 1.1s var(--ease-out) 0.55s both;
+  }
+
+  .gate__arrival-text {
+    max-inline-size: 30ch;
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: balance;
+    animation: rv-rise 0.9s var(--ease-out) 1.15s both;
+  }
+
+  @keyframes gate-arrival {
+    from {
+      opacity: 0;
+      transform: translateY(0.3em) scale(0.92);
+    }
+  }
+
+  /* Escritorio y pantallas horizontales: árbol a la izquierda, reloj a la derecha */
+  @media (min-width: 960px), (min-aspect-ratio: 5 / 4) {
+    .gate {
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: clamp(32px, 5vw, 96px);
+      padding-inline: clamp(24px, 6vw, 110px);
+      text-align: start;
+    }
+
+    .gate__panel {
+      align-items: flex-start;
+      min-inline-size: min(46vw, 640px);
+    }
+
+    .gate__stage {
+      place-items: center start;
+    }
+
+    .gate__clock {
+      --cifra: min(13.5vw, 30svh, 210px);
+    }
+
+    .gate__clock[data-dias='true'] {
+      --cifra: min(10.4vw, 28svh, 170px);
+    }
+
+    .gate__last {
+      font-size: min(30vw, 62svh, 460px);
+    }
+
+    .gate__light {
+      text-align: center;
+    }
+  }
+}

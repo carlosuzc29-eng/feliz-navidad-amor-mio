@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Selección de fotos — El hilo de luz</title>
+    <style>
+      :root {
+        --bg: #281006;
+        --surface: #402011;
+        --surface-2: #542815;
+        --rust: #823513;
+        --gold: #faae33;
+        --gold-soft: #f5c977;
+        --border: #6b2e12;
+        --alert: #d1255c;
+        --ok: #5db86f;
+        --text: #faae33;
+        --text-muted: #e6b873;
+        --radius: 6px;
+        --pill: 9999px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.45;
+      }
+
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(40, 16, 6, 0.96);
+        border-bottom: 1px dotted var(--gold);
+        padding: 14px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .topbar__row {
+        max-width: 1440px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .topbar__title-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .topbar__title {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+      }
+
+      .topbar__stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .stat-chip {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--pill);
+        padding: 4px 12px;
+        white-space: nowrap;
+      }
+
+      .stat-chip--ok {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 38px;
+        padding: 6px 14px;
+        border-radius: var(--pill);
+        border: 1px solid var(--gold);
+        background: transparent;
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: var(--gold);
+        color: var(--bg);
+      }
+
+      .btn--primary {
+        background: var(--gold);
+        color: var(--bg);
+      }
+
+      .btn--primary:hover {
+        background: var(--surface);
+        color: var(--gold);
+      }
+
+      .btn--active {
+        background: var(--gold);
+        color: var(--bg);
+      }
+
+      .btn--small {
+        min-height: 32px;
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+
+      .btn--danger {
+        border-color: var(--alert);
+        color: #ff8fb2;
+      }
+
+      .btn--danger:hover {
+        background: var(--alert);
+        color: #fff;
+      }
+
+      .year-nav {
+        max-width: 1440px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .year-nav a {
+        text-decoration: none;
+        color: var(--gold);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--pill);
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .year-nav a:hover {
+        border-color: var(--gold);
+      }
+
+      .main {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+
+      .year-section {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        scroll-margin-top: 145px;
+      }
+
+      .year-section__header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px dotted var(--gold);
+      }
+
+      .year-section__title-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .year-section__title {
+        margin: 0;
+        font-size: 32px;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .year-counter {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: var(--pill);
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .year-counter--ideal {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .year-counter--over {
+        background: var(--alert);
+        border-color: var(--alert);
+        color: #fff;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+        gap: 14px;
+      }
+
+      .photo-card {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.15s ease;
+      }
+
+      .photo-card--selected {
+        border-color: var(--gold);
+        background: #4e2614;
+      }
+
+      .photo-card__media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background: #1c0b04;
+        cursor: pointer;
+        overflow: hidden;
+      }
+
+      .photo-card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-card__check {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        width: 28px;
+        height: 28px;
+        border-radius: var(--pill);
+        border: 2px solid var(--gold);
+        background: rgba(40, 16, 6, 0.8);
+        color: var(--bg);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 15px;
+        pointer-events: none;
+      }
+
+      .photo-card--selected .photo-card__check {
+        background: var(--gold);
+      }
+
+      .photo-card__zoom {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        border: 1px solid var(--gold);
+        background: rgba(40, 16, 6, 0.88);
+        color: var(--gold);
+        border-radius: var(--pill);
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .photo-card__zoom:hover {
+        background: var(--gold);
+        color: var(--bg);
+      }
+
+      .photo-card__badges {
+        position: absolute;
+        bottom: 6px;
+        left: 6px;
+        right: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        pointer-events: none;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: var(--pill);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        background: rgba(40, 16, 6, 0.9);
+        color: var(--gold);
+        border: 1px solid var(--gold);
+      }
+
+      .badge--solid {
+        background: var(--gold);
+        color: var(--bg);
+      }
+
+      .badge--alert {
+        background: var(--alert);
+        border-color: var(--alert);
+        color: #fff;
+      }
+
+      .photo-card__body {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .photo-card__meta {
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .photo-card__name {
+        color: var(--gold);
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .photo-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-top: auto;
+      }
+
+      .icon-btn {
+        min-height: 30px;
+        padding: 3px 9px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .icon-btn:hover {
+        border-color: var(--gold);
+      }
+
+      .icon-btn--active {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--bg);
+      }
+
+      .year-select {
+        min-height: 30px;
+        padding: 3px 8px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--gold);
+        font-size: 12px;
+        cursor: pointer;
+        margin-left: auto;
+      }
+
+      .year-select:focus {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .empty-state {
+        background: var(--surface);
+        border: 1px dotted var(--gold);
+        border-radius: var(--radius);
+        padding: 32px;
+        text-align: center;
+        font-size: 16px;
+      }
+
+      /* Lightbox modal */
+      dialog.lightbox {
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--gold);
+        border-radius: var(--radius);
+        background: var(--bg);
+        color: var(--gold);
+        width: min(94vw, 1080px);
+        max-height: 94vh;
+        overflow: auto;
+      }
+
+      dialog.lightbox::backdrop {
+        background: rgba(20, 8, 3, 0.92);
+      }
+
+      .lightbox__inner {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .lightbox__top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .lightbox__stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #180903;
+        border-radius: var(--radius);
+        min-height: 240px;
+        overflow: hidden;
+      }
+
+      .lightbox__img {
+        max-width: 100%;
+        max-height: 68vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .lightbox__info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .lightbox__controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 50;
+        background: var(--gold);
+        color: var(--bg);
+        padding: 10px 16px;
+        border-radius: var(--pill);
+        font-weight: 700;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__row">
+        <div class="topbar__title-group">
+          <h1 class="topbar__title">Selección de fotos</h1>
+          <div class="topbar__stats" id="global-stats"></div>
+        </div>
+        <div class="controls">
+          <button type="button" class="btn" data-filter="todas">Todas</button>
+          <button type="button" class="btn" data-filter="elegidas">Elegidas</button>
+          <button type="button" class="btn" data-filter="sin-fecha">Sin fecha</button>
+          <button type="button" class="btn btn--primary" id="btn-download">
+            Descargar selección
+          </button>
+        </div>
+      </div>
+      <nav class="year-nav" id="year-nav" aria-label="Ir al año"></nav>
+    </header>
+
+    <main class="main" id="gallery-root">
+      <div class="empty-state">Cargando índice de fotos...</div>
+    </main>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+      <div class="lightbox__inner">
+        <div class="lightbox__top">
+          <strong id="lb-title"></strong>
+          <div class="lightbox__controls">
+            <button type="button" class="btn btn--small" id="lb-prev">← Anterior</button>
+            <button type="button" class="btn btn--small" id="lb-next">Siguiente →</button>
+            <button type="button" class="btn btn--primary btn--small" id="lb-close">Cerrar ×</button>
+          </div>
+        </div>
+        <div class="lightbox__stage">
+          <img class="lightbox__img" id="lb-img" alt="" />
+        </div>
+        <div class="lightbox__info">
+          <div id="lb-meta"></div>
+          <div class="lightbox__controls" id="lb-actions"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="./indice.js"></script>
+    <script>
+      (function () {
+        const STORAGE_KEY = 'el-hilo-de-luz:seleccion-galeria:v1';
+        const root = document.getElementById('gallery-root');
+        const statsEl = document.getElementById('global-stats');
+        const yearNavEl = document.getElementById('year-nav');
+        const downloadBtn = document.getElementById('btn-download');
+        const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+        const toastEl = document.getElementById('toast');
+
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const lbTitle = document.getElementById('lb-title');
+        const lbMeta = document.getElementById('lb-meta');
+        const lbActions = document.getElementById('lb-actions');
+        const lbPrev = document.getElementById('lb-prev');
+        const lbNext = document.getElementById('lb-next');
+        const lbClose = document.getElementById('lb-close');
+
+        let indice = null;
+        let photosById = new Map();
+        let activeFilter = 'todas';
+        let visiblePhotoIds = [];
+        let currentLightboxId = null;
+        let toastTimer = null;
+
+        let state = {
+          selected: {}, // id -> true
+          principals: {}, // yearKey -> id
+          comienzoId: null, // single id
+          yearOverrides: {}, // id -> number | 'sin-fecha'
+        };
+
+        function loadState() {
+          try {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.selected = parsed.selected && typeof parsed.selected === 'object' ? parsed.selected : {};
+              state.principals = parsed.principals && typeof parsed.principals === 'object' ? parsed.principals : {};
+              state.comienzoId = typeof parsed.comienzoId === 'string' ? parsed.comienzoId : null;
+              state.yearOverrides = parsed.yearOverrides && typeof parsed.yearOverrides === 'object' ? parsed.yearOverrides : {};
+            }
+          } catch {
+            // Ignorar si localStorage no está disponible
+          }
+        }
+
+        function saveState() {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch {
+            // Ignorar si localStorage no está disponible
+          }
+        }
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.hidden = false;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.hidden = true;
+          }, 2400);
+        }
+
+        function formatBytes(bytes) {
+          if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+          if (bytes < 1024) return bytes + ' B';
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+          return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function formatDateLabel(foto) {
+          if (!foto.fecha) return 'Sin fecha';
+          return foto.fecha.replace('T', ' ');
+        }
+
+        function formatOriginLabel(foto) {
+          if (foto.origenFecha === 'DateTimeOriginal') return 'EXIF (DateTimeOriginal)';
+          if (foto.origenFecha === 'CreateDate') return 'EXIF (CreateDate)';
+          if (foto.origenFecha === 'nombre-archivo') return 'Fecha aproximada (nombre)';
+          return 'Sin fecha';
+        }
+
+        function getEffectiveYear(foto) {
+          if (Object.prototype.hasOwnProperty.call(state.yearOverrides, foto.id)) {
+            return state.yearOverrides[foto.id];
+          }
+          return foto.anio;
+        }
+
+        function getYearKey(anio) {
+          return anio === 'sin-fecha' ? 'sin-fecha' : String(anio);
+        }
+
+        function getSelectableYears() {
+          const set = new Set();
+          const currentYear = new Date().getFullYear();
+          for (let y = 2015; y <= currentYear; y += 1) {
+            set.add(y);
+          }
+          if (indice && Array.isArray(indice.fotos)) {
+            for (const f of indice.fotos) {
+              if (typeof f.anio === 'number') set.add(f.anio);
+              const eff = getEffectiveYear(f);
+              if (typeof eff === 'number') set.add(eff);
+            }
+          }
+          return Array.from(set).sort((a, b) => a - b);
+        }
+
+        function toggleSelect(id) {
+          const foto = photosById.get(id);
+          if (!foto) return;
+          const isSelected = Boolean(state.selected[id]);
+          if (isSelected) {
+            delete state.selected[id];
+            // Si era principal de su año, quitar la estrella
+            const yKey = getYearKey(getEffectiveYear(foto));
+            if (state.principals[yKey] === id) {
+              delete state.principals[yKey];
+            }
+            // Si era Nuestro comienzo, quitar marca
+            if (state.comienzoId === id) {
+              state.comienzoId = null;
+            }
+          } else {
+            state.selected[id] = true;
+          }
+          saveState();
+          render();
+          if (currentLightboxId === id) renderLightbox();
+        }
+
+        function togglePrincipal(id) {
+          const foto = photosById.get(id);
+          if (!foto) return;
+          const yKey = getYearKey(getEffectiveYear(foto));
+          if (yKey === 'sin-fecha') {
+            showToast('Primero asigna un año a esta foto para marcarla como principal.');
+            return;
+          }
+          if (state.principals[yKey] === id) {
+            delete state.principals[yKey];
+          } else {
+            state.principals[yKey] = id;
+            state.selected[id] = true;
+          }
+          saveState();
+          render();
+          if (currentLightboxId === id) renderLightbox();
+        }
+
+        function toggleComienzo(id) {
+          if (state.comienzoId === id) {
+            state.comienzoId = null;
+          } else {
+            state.comienzoId = id;
+            state.selected[id] = true;
+          }
+          saveState();
+          render();
+          if (currentLightboxId === id) renderLightbox();
+        }
+
+        function changeYear(id, newValue) {
+          const foto = photosById.get(id);
+          if (!foto) return;
+
+          const oldKey = getYearKey(getEffectiveYear(foto));
+          let parsed = newValue === 'sin-fecha' ? 'sin-fecha' : Number.parseInt(newValue, 10);
+          if (newValue === '__custom__') {
+            const answer = window.prompt('Escribe el año (4 dígitos, ej. 2019):', '');
+            if (!answer) {
+              render();
+              return;
+            }
+            const num = Number.parseInt(answer.trim(), 10);
+            if (!Number.isInteger(num) || num < 1900 || num > 2100) {
+              showToast('Año no válido.');
+              render();
+              return;
+            }
+            parsed = num;
+          }
+
+          if (parsed === foto.anio) {
+            delete state.yearOverrides[id];
+          } else {
+            state.yearOverrides[id] = parsed;
+          }
+
+          // Si era principal del año anterior, limpiar esa referencia
+          const newKey = getYearKey(getEffectiveYear(foto));
+          if (oldKey !== newKey && state.principals[oldKey] === id) {
+            delete state.principals[oldKey];
+          }
+
+          saveState();
+          render();
+          if (currentLightboxId === id) renderLightbox();
+          showToast(
+            newKey === 'sin-fecha' ? 'Foto movida a Sin fecha' : `Foto movida al año ${newKey}`
+          );
+        }
+
+        function buildYearOptions(currentVal) {
+          const years = getSelectableYears();
+          const frag = document.createDocumentFragment();
+
+          const noDateOpt = document.createElement('option');
+          noDateOpt.value = 'sin-fecha';
+          noDateOpt.textContent = 'Sin fecha';
+          if (currentVal === 'sin-fecha') noDateOpt.selected = true;
+          frag.append(noDateOpt);
+
+          for (const y of years) {
+            const opt = document.createElement('option');
+            opt.value = String(y);
+            opt.textContent = String(y);
+            if (currentVal === y) opt.selected = true;
+            frag.append(opt);
+          }
+
+          const customOpt = document.createElement('option');
+          customOpt.value = '__custom__';
+          customOpt.textContent = 'Otro año...';
+          frag.append(customOpt);
+
+          return frag;
+        }
+
+        function openLightbox(id) {
+          currentLightboxId = id;
+          renderLightbox();
+          if (!lightbox.open) {
+            lightbox.showModal();
+          }
+        }
+
+        function renderLightbox() {
+          const foto = photosById.get(currentLightboxId);
+          if (!foto) return;
+
+          const effYear = getEffectiveYear(foto);
+          const yKey = getYearKey(effYear);
+          const isSelected = Boolean(state.selected[foto.id]);
+          const isPrincipal = yKey !== 'sin-fecha' && state.principals[yKey] === foto.id;
+          const isComienzo = state.comienzoId === foto.id;
+
+          lbTitle.textContent = foto.rutaOriginal;
+          lbImg.src = foto.vistaPrevia;
+          lbImg.alt = foto.nombreArchivo;
+
+          const parts = [
+            `Fecha: ${formatDateLabel(foto)}`,
+            `Origen: ${formatOriginLabel(foto)}`,
+            `Tamaño: ${formatBytes(foto.tamanioBytes)}`,
+            `${foto.ancho}×${foto.alto}px`,
+          ];
+          if (foto.fechaDudosa) parts.push('⚠ Fecha dudosa');
+          if (foto.duplicadas && foto.duplicadas.length > 0) {
+            parts.push(`+${foto.duplicadas.length} copia(s) idéntica(s)`);
+          }
+          lbMeta.textContent = parts.join(' · ');
+
+          lbActions.textContent = '';
+
+          const selBtn = document.createElement('button');
+          selBtn.type = 'button';
+          selBtn.className = isSelected ? 'btn btn--primary btn--small' : 'btn btn--small';
+          selBtn.textContent = isSelected ? '✓ Elegida' : 'Elegir';
+          selBtn.addEventListener('click', () => toggleSelect(foto.id));
+
+          const starBtn = document.createElement('button');
+          starBtn.type = 'button';
+          starBtn.className = isPrincipal ? 'btn btn--primary btn--small' : 'btn btn--small';
+          starBtn.textContent = isPrincipal ? '★ Principal del año' : '☆ Principal del año';
+          starBtn.addEventListener('click', () => togglePrincipal(foto.id));
+
+          const comBtn = document.createElement('button');
+          comBtn.type = 'button';
+          comBtn.className = isComienzo ? 'btn btn--primary btn--small' : 'btn btn--small';
+          comBtn.textContent = isComienzo ? '♥ Nuestro comienzo' : 'Marcar "Nuestro comienzo"';
+          comBtn.addEventListener('click', () => toggleComienzo(foto.id));
+
+          const yearSelect = document.createElement('select');
+          yearSelect.className = 'year-select';
+          yearSelect.setAttribute('aria-label', 'Cambiar año de la foto');
+          yearSelect.append(buildYearOptions(effYear));
+          yearSelect.addEventListener('change', (e) => changeYear(foto.id, e.target.value));
+
+          lbActions.append(selBtn, starBtn, comBtn, yearSelect);
+
+          const idx = visiblePhotoIds.indexOf(currentLightboxId);
+          lbPrev.disabled = idx <= 0;
+          lbNext.disabled = idx < 0 || idx >= visiblePhotoIds.length - 1;
+        }
+
+        function stepLightbox(delta) {
+          if (!currentLightboxId) return;
+          const idx = visiblePhotoIds.indexOf(currentLightboxId);
+          const nextIdx = idx + delta;
+          if (nextIdx >= 0 && nextIdx < visiblePhotoIds.length) {
+            currentLightboxId = visiblePhotoIds[nextIdx];
+            renderLightbox();
+          }
+        }
+
+        function render() {
+          if (!indice) return;
+
+          const allPhotos = indice.fotos;
+          const selectedCountTotal = allPhotos.filter((f) => state.selected[f.id]).length;
+          const noDateCountTotal = allPhotos.filter(
+            (f) => getEffectiveYear(f) === 'sin-fecha'
+          ).length;
+
+          // Actualizar filtros con contadores
+          for (const btn of filterButtons) {
+            const f = btn.dataset.filter;
+            btn.classList.toggle('btn--active', f === activeFilter);
+            if (f === 'todas') btn.textContent = `Todas (${allPhotos.length})`;
+            if (f === 'elegidas') btn.textContent = `Elegidas (${selectedCountTotal})`;
+            if (f === 'sin-fecha') btn.textContent = `Sin fecha (${noDateCountTotal})`;
+          }
+
+          // Agrupar fotos por año efectivo (aplicando filtro)
+          const groups = new Map();
+          const selectedByYear = new Map();
+
+          for (const foto of allPhotos) {
+            const effYear = getEffectiveYear(foto);
+            const yKey = getYearKey(effYear);
+            if (state.selected[foto.id]) {
+              selectedByYear.set(yKey, (selectedByYear.get(yKey) || 0) + 1);
+            }
+
+            if (activeFilter === 'elegidas' && !state.selected[foto.id]) continue;
+            if (activeFilter === 'sin-fecha' && effYear !== 'sin-fecha') continue;
+
+            if (!groups.has(yKey)) groups.set(yKey, []);
+            groups.get(yKey).push(foto);
+          }
+
+          const sortedKeys = Array.from(groups.keys()).sort((a, b) => {
+            if (a === 'sin-fecha') return 1;
+            if (b === 'sin-fecha') return -1;
+            return Number(a) - Number(b);
+          });
+
+          // Estadísticas globales
+          const yearsWithSelected = Array.from(selectedByYear.entries()).filter(
+            ([k, c]) => k !== 'sin-fecha' && c > 0
+          );
+          const principalsCount = yearsWithSelected.filter(([k]) => Boolean(state.principals[k])).length;
+
+          statsEl.innerHTML = '';
+          const addChip = (text, ok) => {
+            const span = document.createElement('span');
+            span.className = ok ? 'stat-chip stat-chip--ok' : 'stat-chip';
+            span.textContent = text;
+            statsEl.append(span);
+          };
+          addChip(`Elegidas: ${selectedCountTotal}`, selectedCountTotal > 0);
+          addChip(
+            `Principales (árbol): ${principalsCount}/${yearsWithSelected.length}`,
+            yearsWithSelected.length > 0 && principalsCount === yearsWithSelected.length
+          );
+          addChip(
+            state.comienzoId ? 'Nuestro comienzo: ✓ marcada' : 'Nuestro comienzo: pendiente',
+            Boolean(state.comienzoId)
+          );
+
+          // Navegación rápida por año
+          yearNavEl.textContent = '';
+          for (const yKey of sortedKeys) {
+            const a = document.createElement('a');
+            a.href = `#grupo-${yKey}`;
+            const selInYear = selectedByYear.get(yKey) || 0;
+            a.textContent =
+              yKey === 'sin-fecha'
+                ? `Sin fecha (${groups.get(yKey).length})`
+                : `${yKey} (${selInYear}/${groups.get(yKey).length})`;
+            yearNavEl.append(a);
+          }
+
+          // Renderizar secciones
+          root.textContent = '';
+          visiblePhotoIds = [];
+
+          if (sortedKeys.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            empty.textContent =
+              activeFilter === 'elegidas'
+                ? 'Todavía no has elegido ninguna foto. Haz clic en cualquier foto para seleccionarla.'
+                : 'No hay fotos en este filtro.';
+            root.append(empty);
+            return;
+          }
+
+          const frag = document.createDocumentFragment();
+
+          for (const yKey of sortedKeys) {
+            const list = groups.get(yKey);
+            list.sort((a, b) => {
+              if (a.fecha && b.fecha) {
+                const cmp = a.fecha.localeCompare(b.fecha);
+                if (cmp !== 0) return cmp;
+              } else if (a.fecha && !b.fecha) {
+                return -1;
+              } else if (!a.fecha && b.fecha) {
+                return 1;
+              }
+              return a.rutaOriginal.localeCompare(b.rutaOriginal, 'es');
+            });
+
+            const section = document.createElement('section');
+            section.className = 'year-section';
+            section.id = `grupo-${yKey}`;
+
+            const header = document.createElement('header');
+            header.className = 'year-section__header';
+
+            const titleWrap = document.createElement('div');
+            titleWrap.className = 'year-section__title-wrap';
+
+            const h2 = document.createElement('h2');
+            h2.className = 'year-section__title';
+            h2.textContent = yKey === 'sin-fecha' ? 'Sin fecha' : yKey;
+
+            const selCount = selectedByYear.get(yKey) || 0;
+            const counter = document.createElement('span');
+            if (yKey === 'sin-fecha') {
+              counter.className = 'year-counter';
+              counter.textContent = `${list.length} foto(s) · Usa el selector de año para clasificarlas`;
+            } else if (selCount > 6) {
+              counter.className = 'year-counter year-counter--over';
+              counter.textContent = `${selCount} elegidas (aviso: supera 6 · recomendado 2 a 6)`;
+            } else if (selCount >= 2) {
+              counter.className = 'year-counter year-counter--ideal';
+              counter.textContent = `${selCount} elegidas · Ideal (recomendado 2 a 6)`;
+            } else {
+              counter.className = 'year-counter';
+              counter.textContent = `${selCount} elegidas · Recomendado: 2 a 6`;
+            }
+
+            titleWrap.append(h2, counter);
+
+            const totalLabel = document.createElement('span');
+            totalLabel.style.fontSize = '13px';
+            totalLabel.style.color = 'var(--text-muted)';
+            totalLabel.textContent = `${list.length} foto(s) mostradas`;
+
+            header.append(titleWrap, totalLabel);
+
+            const grid = document.createElement('div');
+            grid.className = 'photo-grid';
+
+            for (const foto of list) {
+              visiblePhotoIds.push(foto.id);
+              const effYear = getEffectiveYear(foto);
+              const isSelected = Boolean(state.selected[foto.id]);
+              const isPrincipal = yKey !== 'sin-fecha' && state.principals[yKey] === foto.id;
+              const isComienzo = state.comienzoId === foto.id;
+
+              const card = document.createElement('article');
+              card.className = isSelected ? 'photo-card photo-card--selected' : 'photo-card';
+              card.dataset.id = foto.id;
+
+              const media = document.createElement('div');
+              media.className = 'photo-card__media';
+              media.addEventListener('click', () => toggleSelect(foto.id));
+
+              const img = document.createElement('img');
+              img.className = 'photo-card__img';
+              img.src = foto.miniatura;
+              img.alt = foto.nombreArchivo;
+              img.loading = 'lazy';
+              img.decoding = 'async';
+
+              const check = document.createElement('span');
+              check.className = 'photo-card__check';
+              check.textContent = isSelected ? '✓' : '';
+
+              const zoomBtn = document.createElement('button');
+              zoomBtn.type = 'button';
+              zoomBtn.className = 'photo-card__zoom';
+              zoomBtn.textContent = 'Ampliar';
+              zoomBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openLightbox(foto.id);
+              });
+
+              const badges = document.createElement('div');
+              badges.className = 'photo-card__badges';
+              if (isComienzo) {
+                const b = document.createElement('span');
+                b.className = 'badge badge--solid';
+                b.textContent = 'Nuestro comienzo';
+                badges.append(b);
+              }
+              if (isPrincipal) {
+                const b = document.createElement('span');
+                b.className = 'badge badge--solid';
+                b.textContent = '★ Principal';
+                badges.append(b);
+              }
+              if (foto.fechaDudosa) {
+                const b = document.createElement('span');
+                b.className = 'badge badge--alert';
+                b.textContent = 'Fecha dudosa';
+                badges.append(b);
+              } else if (foto.fechaAproximada) {
+                const b = document.createElement('span');
+                b.className = 'badge';
+                b.textContent = 'Fecha aprox.';
+                badges.append(b);
+              }
+              if (foto.duplicadas && foto.duplicadas.length > 0) {
+                const b = document.createElement('span');
+                b.className = 'badge';
+                b.textContent = `×${foto.duplicadas.length + 1} copias`;
+                badges.append(b);
+              }
+
+              media.append(img, check, zoomBtn, badges);
+
+              const body = document.createElement('div');
+              body.className = 'photo-card__body';
+
+              const meta = document.createElement('div');
+              meta.className = 'photo-card__meta';
+
+              const nameEl = document.createElement('span');
+              nameEl.className = 'photo-card__name';
+              nameEl.title = foto.rutaOriginal;
+              nameEl.textContent = foto.nombreArchivo;
+
+              const dateEl = document.createElement('span');
+              dateEl.textContent = `${formatDateLabel(foto)} · ${formatBytes(foto.tamanioBytes)}`;
+
+              meta.append(nameEl, dateEl);
+
+              const actions = document.createElement('div');
+              actions.className = 'photo-card__actions';
+
+              const starBtn = document.createElement('button');
+              starBtn.type = 'button';
+              starBtn.className = isPrincipal ? 'icon-btn icon-btn--active' : 'icon-btn';
+              starBtn.title = 'Marcar como foto principal de este año (va en el árbol)';
+              starBtn.textContent = isPrincipal ? '★ Principal' : '☆ Principal';
+              starBtn.addEventListener('click', () => togglePrincipal(foto.id));
+
+              const comBtn = document.createElement('button');
+              comBtn.type = 'button';
+              comBtn.className = isComienzo ? 'icon-btn icon-btn--active' : 'icon-btn';
+              comBtn.title = 'Marcar esta única foto como Nuestro comienzo';
+              comBtn.textContent = isComienzo ? '♥ Comienzo' : 'Comienzo';
+              comBtn.addEventListener('click', () => toggleComienzo(foto.id));
+
+              const yearSelect = document.createElement('select');
+              yearSelect.className = 'year-select';
+              yearSelect.title = 'Corregir año de esta foto';
+              yearSelect.setAttribute('aria-label', `Año de ${foto.nombreArchivo}`);
+              yearSelect.append(buildYearOptions(effYear));
+              yearSelect.addEventListener('change', (e) => changeYear(foto.id, e.target.value));
+
+              actions.append(starBtn, comBtn, yearSelect);
+              body.append(meta, actions);
+              card.append(media, body);
+              grid.append(card);
+            }
+
+            section.append(header, grid);
+            frag.append(section);
+          }
+
+          root.append(frag);
+        }
+
+        function exportSelection() {
+          if (!indice) return;
+
+          const selectedPhotos = indice.fotos.filter((f) => state.selected[f.id]);
+          const byYear = new Map();
+
+          for (const foto of selectedPhotos) {
+            const effYear = getEffectiveYear(foto);
+            const yKey = getYearKey(effYear);
+            if (!byYear.has(yKey)) byYear.set(yKey, []);
+            byYear.get(yKey).push(foto);
+          }
+
+          const anios = Array.from(byYear.entries())
+            .filter(([k]) => k !== 'sin-fecha')
+            .sort(([a], [b]) => Number(a) - Number(b))
+            .map(([yKey, list]) => {
+              list.sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+              const principalId = state.principals[yKey] || list[0]?.id || null;
+              const principalFoto = list.find((f) => f.id === principalId) || list[0] || null;
+              return {
+                anio: Number(yKey),
+                fotoPrincipal: principalFoto ? principalFoto.rutaOriginal : null,
+                fotos: list.map((f) => ({
+                  id: f.id,
+                  rutaOriginal: f.rutaOriginal,
+                  nombreArchivo: f.nombreArchivo,
+                  fecha: f.fecha,
+                  origenFecha: f.origenFecha,
+                  esPrincipal: f.id === principalId,
+                  tamanioBytes: f.tamanioBytes,
+                  ancho: f.ancho,
+                  alto: f.alto,
+                })),
+              };
+            });
+
+          const sinFechaElegidas = (byYear.get('sin-fecha') || []).map((f) => ({
+            id: f.id,
+            rutaOriginal: f.rutaOriginal,
+            nombreArchivo: f.nombreArchivo,
+            tamanioBytes: f.tamanioBytes,
+          }));
+
+          const comienzoFoto = state.comienzoId ? photosById.get(state.comienzoId) : null;
+          const aniosCorregidos = {};
+          for (const [id, newYear] of Object.entries(state.yearOverrides)) {
+            const foto = photosById.get(id);
+            if (foto) {
+              aniosCorregidos[foto.rutaOriginal] = newYear;
+            }
+          }
+
+          const payload = {
+            generadoEn: new Date().toISOString(),
+            totalElegidas: selectedPhotos.length,
+            comienzo: comienzoFoto
+              ? {
+                  id: comienzoFoto.id,
+                  rutaOriginal: comienzoFoto.rutaOriginal,
+                  nombreArchivo: comienzoFoto.nombreArchivo,
+                  anioAsignado: getEffectiveYear(comienzoFoto),
+                  fecha: comienzoFoto.fecha,
+                }
+              : null,
+            anios,
+            sinFechaElegidas,
+            aniosCorregidos,
+          };
+
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'seleccion.json';
+          document.body.append(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(`Descargado seleccion.json (${selectedPhotos.length} fotos)`);
+        }
+
+        for (const btn of filterButtons) {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.dataset.filter;
+            render();
+          });
+        }
+
+        downloadBtn.addEventListener('click', exportSelection);
+        lbClose.addEventListener('click', () => lightbox.close());
+        lbPrev.addEventListener('click', () => stepLightbox(-1));
+        lbNext.addEventListener('click', () => stepLightbox(1));
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) lightbox.close();
+        });
+        window.addEventListener('keydown', (e) => {
+          if (!lightbox.open) return;
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        async function init() {
+          loadState();
+          if (window.__SELECCION_INDICE__) {
+            indice = window.__SELECCION_INDICE__;
+          } else {
+            try {
+              const res = await fetch('./indice.json');
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              indice = await res.json();
+            } catch (err) {
+              root.innerHTML =
+                '<div class="empty-state">No se pudo cargar indice.json. Ejecuta <code>npm run organizar</code> primero.</div>';
+              return;
+            }
+          }
+
+          photosById = new Map(indice.fotos.map((f) => [f.id, f]));
+          render();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>

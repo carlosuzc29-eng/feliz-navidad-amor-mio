@@ -1,0 +1,459 @@
+@layer scenes {
+  /* =========================================================
+   * ESCENA 3: LOS AÑOS
+   * ========================================================= */
+  .scene--anos {
+    padding: 0;
+    justify-content: flex-start;
+  }
+
+  .anos-intro {
+    position: relative;
+    padding: clamp(180px, 26svh, 250px) var(--space-gutter) clamp(56px, 10svh, 104px);
+  }
+
+  .anos-intro__inner {
+    max-inline-size: var(--page-max-width);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-16) var(--space-42);
+  }
+
+  .anos-intro__summary {
+    max-inline-size: 32ch;
+    padding-block-end: 0.6em;
+    color: var(--text-body);
+    text-wrap: balance;
+  }
+
+  .anio-section {
+    --year-size: clamp(112px, 40vw, 380px);
+    position: relative;
+    overflow: clip;
+    padding: 0 var(--space-gutter) clamp(72px, 12svh, 136px);
+  }
+
+  /* Los años apagados forman una franja verde pino oscuro continua */
+  .anio-section[data-lit='false'] {
+    padding-block-end: clamp(48px, 8svh, 88px);
+  }
+
+  .anio-section[data-lit='true']:has(.anio-reel) {
+    padding-block-end: 0;
+  }
+
+  /* Línea punteada entre el carrete y un año aún apagado */
+  .anio-section[data-lit='true'] + .anio-section[data-lit='false'] {
+    border-block-start: 1px dotted var(--border-accent);
+  }
+
+  .anio-section__inner {
+    position: relative;
+    z-index: 1;
+    max-inline-size: var(--page-max-width);
+    margin-inline: auto;
+  }
+
+  /* El número queda por delante de la foto principal, como en un cartel */
+  .anio__header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-32);
+  }
+
+  .anio__heading {
+    inline-size: 100%;
+  }
+
+  .anio-trigger {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    inline-size: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    color: var(--color-gold);
+    cursor: pointer;
+  }
+
+  .anio-section[data-lit='true'] .anio-trigger {
+    cursor: default;
+  }
+
+  .anio-number {
+    display: grid;
+    padding-block-start: clamp(64px, 11svh, 112px);
+  }
+
+  .anio-number > span {
+    grid-area: 1 / 1;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--year-size);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  .anio-number__outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-gold);
+  }
+
+  .anio-number__solid {
+    color: var(--color-gold);
+    clip-path: inset(-10% -10% -10% 100%);
+    transition: clip-path 0.9s var(--ease-in-out);
+  }
+
+  /* La luz viene del bombillo, a la derecha */
+  .anio-section[data-lit='true'] .anio-number__solid {
+    clip-path: inset(-10%);
+  }
+
+  /* El bombillo cuelga del borde superior de la sección */
+  .anio-bulb {
+    flex: none;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    inline-size: clamp(70px, 13vw, 168px);
+    margin-inline-end: clamp(0px, (100vw - 600px) * 0.1, 90px);
+  }
+
+  .anio-bulb::before {
+    content: '';
+    inline-size: 2.5px;
+    block-size: clamp(48px, 12svh, 130px);
+    background-color: currentColor;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .anio-section[data-lit='false'] .anio-trigger:hover .bulb__glass {
+      fill: var(--border-soft);
+    }
+  }
+
+  .anio__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .anio__controls:not(:has(> :not([hidden]))) {
+    display: none;
+  }
+
+  /* Fotos: verticales, sin filtros de color */
+  .anio-photo {
+    appearance: none;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-photo);
+    background-color: var(--surface-card);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .anio-photo img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .anio-photo:hover img {
+      transform: scale(1.03);
+    }
+  }
+
+  .anio-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-24) var(--space-12);
+    /* La foto principal monta sobre el borde inferior del número */
+    margin-block-start: calc(var(--year-size) * -0.12);
+  }
+
+  .anio-photo--hero {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 5;
+  }
+
+  .anio-photo--s1,
+  .anio-photo--s2 {
+    aspect-ratio: 3 / 4;
+  }
+
+  .anio-photo--s2 {
+    margin-block-start: var(--space-42);
+    margin-block-end: calc(var(--space-42) * -1);
+  }
+
+  .anio__copy {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    max-inline-size: 46ch;
+  }
+
+  .anio__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(34px, 4.6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-gold);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .anio__message {
+    white-space: pre-line;
+    font-size: var(--text-message-lg);
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 900px) {
+    .anio-spread {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      gap: var(--space-42) var(--space-20);
+    }
+
+    /* La principal se estira hasta la base de las pequeñas: todas terminan en la misma línea */
+    .anio-photo--hero {
+      position: relative;
+      grid-row: 1 / span 2;
+      aspect-ratio: auto;
+      align-self: stretch;
+    }
+
+    .anio-photo--hero img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .anio__copy {
+      grid-row: 1;
+      padding-block-start: clamp(72px, 7vw, 110px);
+    }
+
+    .anio-photo--s1,
+    .anio-photo--s2 {
+      grid-row: 2;
+      align-self: end;
+      margin-block: 0;
+    }
+
+    /* A: principal a la izquierda */
+    [data-layout='a'] .anio-photo--hero { grid-column: 1 / span 6; }
+    [data-layout='a'] .anio__copy { grid-column: 8 / -1; }
+    [data-layout='a'] .anio-photo--s1 { grid-column: 7 / span 3; }
+    [data-layout='a'] .anio-photo--s2 { grid-column: 10 / span 3; }
+
+    /* B: principal al centro, con una foto a cada lado */
+    [data-layout='b'] .anio-photo--hero { grid-column: 5 / span 5; }
+    [data-layout='b'] .anio__copy { grid-column: 1 / span 4; }
+    [data-layout='b'] .anio-photo--s1 { grid-column: 1 / span 4; }
+    [data-layout='b'] .anio-photo--s2 { grid-column: 10 / span 3; grid-row: 1 / span 2; }
+
+    /* C: principal a la derecha */
+    [data-layout='c'] .anio-photo--hero { grid-column: 7 / span 6; }
+    [data-layout='c'] .anio__copy { grid-column: 1 / span 5; }
+    [data-layout='c'] .anio-photo--s1 { grid-column: 1 / span 3; }
+    [data-layout='c'] .anio-photo--s2 { grid-column: 4 / span 3; }
+  }
+
+  /* Franja de galería (carrete) en verde pino #183D2F */
+  .anio-reel {
+    --bleed: max(var(--space-gutter), (100vw - var(--page-max-width)) / 2);
+    margin-block-start: clamp(80px, 9svh, 104px);
+    margin-inline: calc(var(--bleed) * -1);
+    padding-inline: var(--bleed);
+    padding-block: var(--space-24) var(--space-42);
+    background-color: var(--surface-card);
+    border-block-start: 1px solid var(--border-soft);
+  }
+
+  .anio-reel__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block-end: var(--space-20);
+  }
+
+  .anio-reel__label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.1;
+    color: var(--color-gold);
+  }
+
+  .anio-reel__arrows {
+    display: flex;
+    gap: var(--space-8);
+  }
+
+  .anio-reel__track {
+    display: flex;
+    gap: var(--space-12);
+    margin-inline: calc(var(--bleed) * -1);
+    padding-inline: var(--bleed);
+    scroll-padding-inline: var(--bleed);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .anio-reel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .anio-photo--reel {
+    flex: none;
+    block-size: clamp(260px, 46svh, 440px);
+    scroll-snap-align: start;
+  }
+
+  .anio-photo--reel img {
+    inline-size: auto;
+    max-inline-size: none;
+    aspect-ratio: auto 3 / 4;
+  }
+
+  .anos-outro {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding: clamp(48px, 9svh, 96px) var(--space-gutter);
+  }
+
+  .botanical-watermark--anio-right {
+    inset-block-start: 38%;
+    inset-inline-end: -140px;
+  }
+
+  .botanical-watermark--anio-left {
+    inset-block-start: 34%;
+    inset-inline-start: -140px;
+  }
+
+  [data-lit='false'] > .botanical-watermark--anio-right,
+  [data-lit='false'] > .botanical-watermark--anio-left {
+    inset-block-start: 0;
+  }
+
+  /* =========================================================
+   * VISOR DE FOTOS: pantalla completa, la foto manda
+   * ========================================================= */
+  .photo-lightbox {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    inline-size: 100vw;
+    block-size: 100dvh;
+    max-inline-size: none;
+    max-block-size: none;
+    background-color: var(--surface-off);
+    color: var(--text-body);
+    overflow: hidden;
+  }
+
+  .photo-lightbox::backdrop {
+    background-color: var(--color-backdrop);
+  }
+
+  .photo-lightbox__frame {
+    block-size: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo-lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-16);
+    border-block-end: 1px solid var(--border-soft);
+  }
+
+  .photo-lightbox__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-10);
+  }
+
+  .photo-lightbox__caption {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.1;
+    color: var(--color-gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .photo-lightbox__actions {
+    display: flex;
+    gap: var(--space-8);
+  }
+
+  .photo-lightbox__actions .btn-pill {
+    min-block-size: 46px;
+    min-inline-size: 46px;
+    padding: var(--space-8) var(--space-16);
+  }
+
+  .photo-lightbox__nav {
+    padding-inline: 0 !important;
+  }
+
+  .photo-lightbox__figure {
+    container-type: size;
+    flex: 1;
+    min-block-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-12) var(--space-12) var(--space-16);
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .photo-lightbox__img {
+    inline-size: min(100cqi, 100cqb * var(--ratio, 0.75));
+    aspect-ratio: var(--ratio, 0.75);
+    block-size: auto;
+    border-radius: var(--radius-photo);
+  }
+
+  .photo-lightbox,
+  .year-modal {
+    transition: opacity 0.25s ease;
+  }
+
+  @starting-style {
+    .photo-lightbox[open],
+    .year-modal[open] {
+      opacity: 0;
+    }
+  }
+}

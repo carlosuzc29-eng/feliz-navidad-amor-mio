@@ -1,0 +1,444 @@
+@layer scenes {
+  /* Siluetas botánicas y huellitas: tono cercano al fondo, sin competir con el texto */
+  .botanical-watermark {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    color: var(--color-watermark-lit);
+    opacity: 0.72;
+    inline-size: clamp(260px, 38vw, 560px);
+  }
+
+  .botanical-watermark svg {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  [data-lit='false'] > .botanical-watermark {
+    color: var(--color-watermark-off);
+  }
+
+  .botanical-watermark--inicio-left {
+    inset-block-end: -60px;
+    inset-inline-start: -110px;
+    rotate: 24deg;
+  }
+
+  .botanical-watermark--inicio-right {
+    inset-block-start: 4%;
+    inset-inline-end: -120px;
+  }
+
+  .botanical-watermark--comienzo {
+    inset-block-end: -80px;
+    inset-inline-start: -130px;
+  }
+
+  /* Botón fijo de silenciar música (solo existe en DOM cuando hay música) */
+  .audio-toggle {
+    position: fixed;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--touch-target-min);
+    min-block-size: var(--touch-target-min);
+    padding: var(--space-10);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-gold);
+    background-color: var(--surface-off);
+    color: var(--color-gold);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .audio-toggle:hover {
+    background-color: var(--color-gold);
+    color: var(--text-on-gold);
+  }
+
+  /* =========================================================
+   * ESCENA 1: INICIO
+   * ========================================================= */
+  .scene--inicio {
+    padding: 0;
+    justify-content: flex-start;
+    overflow: clip;
+  }
+
+  .inicio__stage {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: var(--space-gutter);
+    text-align: center;
+  }
+
+  .bulb-trigger {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0 var(--space-24) var(--space-8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    color: var(--color-gold);
+    transform-origin: top center;
+  }
+
+  /* Cable del que cuelga el bombillo */
+  .bulb-trigger::before {
+    content: '';
+    inline-size: 2.5px;
+    block-size: clamp(56px, 12svh, 130px);
+    background-color: currentColor;
+  }
+
+  .bulb-trigger .bulb {
+    inline-size: clamp(104px, 15svh, 150px);
+  }
+
+  @keyframes bulb-sway {
+    from {
+      transform: rotate(-3.5deg);
+    }
+    to {
+      transform: rotate(3.5deg);
+    }
+  }
+
+  .scene--inicio[data-lit='false'] .bulb-trigger {
+    animation: bulb-sway 2s ease-in-out infinite alternate;
+  }
+
+  .inicio__copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-20);
+    padding-block: var(--space-16);
+    inline-size: 100%;
+  }
+
+  .inicio-name {
+    display: grid;
+    place-items: center;
+    max-inline-size: 100%;
+  }
+
+  .inicio-name__outline,
+  .inicio-name__solid {
+    grid-area: 1 / 1;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: min(var(--text-title-display), 27svh);
+    line-height: var(--leading-title);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    max-inline-size: 100%;
+    padding-block: 0.05em;
+  }
+
+  .inicio-name--medium > * {
+    font-size: clamp(72px, 23vw, 140px);
+  }
+
+  @media (min-width: 900px) {
+    .inicio-name--medium > * {
+      font-size: min(12.5vw, 25svh, 190px);
+    }
+  }
+
+  .inicio-name--long > * {
+    font-size: clamp(44px, 9vw, 112px);
+  }
+
+  .inicio-name__outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-gold);
+  }
+
+  /* El nombre se llena de luz de arriba hacia abajo, siguiendo la caída desde el bombillo */
+  .inicio-name__solid {
+    color: var(--color-gold);
+    clip-path: inset(0 -5% 100%);
+    transition: clip-path 0.9s var(--ease-in-out) 0.15s;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .scene--inicio[data-lit='true'] .inicio-name__solid {
+    clip-path: inset(0 -5% 0);
+  }
+
+  .inicio__message {
+    max-inline-size: 44ch;
+  }
+
+  .inicio__actions {
+    min-block-size: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+  }
+
+  /* Tendedero: una foto por año colgando del cable */
+  .inicio-line {
+    --photo: clamp(84px, min(13vw, 17svh), 180px);
+    --drop: clamp(28px, 6svh, 60px);
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: calc(var(--photo) * 1.333 + var(--drop) + 34px);
+    flex-shrink: 0;
+  }
+
+  .inicio-line__cable {
+    position: absolute;
+    inset: 0 0 auto;
+    inline-size: 100%;
+    block-size: var(--drop);
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 2;
+    overflow: visible;
+  }
+
+  .inicio-line__cable path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .inicio-line__photo {
+    position: absolute;
+    inset-block-start: calc(var(--drop) * var(--sag));
+    inline-size: var(--photo);
+    aspect-ratio: 3 / 4;
+    border: 2px dotted var(--border-soft);
+    border-radius: var(--radius-photo);
+    transform: translateX(-50%) rotate(var(--tilt));
+    transform-origin: 50% 0;
+    transition: border-color 0.3s ease var(--delay);
+  }
+
+  /* Pinza */
+  .inicio-line__photo::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset-block-start: -10px;
+    inset-inline-start: calc(50% - 4px);
+    inline-size: 8px;
+    block-size: 22px;
+    border-radius: 2px;
+    background-color: var(--color-gold);
+  }
+
+  .inicio-line__photo img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.6s ease var(--delay);
+  }
+
+  .scene--inicio[data-lit='true'] .inicio-line__photo {
+    border: 2px solid var(--color-gold);
+    animation: photo-settle 1.4s var(--ease-out) var(--delay) both;
+  }
+
+  @keyframes photo-settle {
+    0% {
+      transform: translateX(-50%) rotate(calc(var(--tilt) * 2.2));
+    }
+    45% {
+      transform: translateX(-50%) rotate(calc(var(--tilt) * -0.7));
+    }
+    75% {
+      transform: translateX(-50%) rotate(calc(var(--tilt) * 1.25));
+    }
+    100% {
+      transform: translateX(-50%) rotate(var(--tilt));
+    }
+  }
+
+  .scene--inicio[data-lit='true'] .inicio-line__photo img {
+    opacity: 1;
+  }
+
+  @media (max-width: 599px) {
+    .inicio-line {
+      --photo: clamp(76px, 25vw, 108px);
+    }
+
+    .inicio-line__photo:nth-of-type(2),
+    .inicio-line__photo:nth-of-type(4) {
+      display: none;
+    }
+  }
+
+  /* =========================================================
+   * ESCENA 2: EL REENCUENTRO
+   * ========================================================= */
+  .comienzo__layout {
+    display: grid;
+    inline-size: 100%;
+    gap: var(--space-24);
+  }
+
+  @media (max-width: 959px) {
+    .scene--comienzo .scene__title {
+      font-size: min(17.6vw, 132px);
+    }
+  }
+
+  .comienzo__media {
+    position: relative;
+  }
+
+  .comienzo-photo {
+    appearance: none;
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-photo);
+    background-color: var(--surface-card);
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .comienzo-photo[data-holding='true'] {
+    transform: scale(0.985);
+    filter: drop-shadow(0 0 18px var(--color-gold-glow));
+    transition: transform 0.25s var(--ease-out), filter 0.25s ease;
+  }
+
+  .comienzo-photo[data-revealed='true'] {
+    cursor: default;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .comienzo-photo__img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .comienzo-photo__img--bw {
+    filter: grayscale(1) brightness(0.55);
+  }
+
+  .comienzo-photo__stroke {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  .comienzo-photo__rect {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 4;
+  }
+
+  .comienzo__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-12);
+    min-block-size: 44px;
+    margin-block-start: var(--space-16);
+  }
+
+  .comienzo__controls:has(> .pill-badge--solid) {
+    display: none;
+  }
+
+  .comienzo__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-32);
+  }
+
+  .comienzo__aside:not(:has(> :not([hidden]))) {
+    display: none;
+  }
+
+  .comienzo__story {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    max-inline-size: 52ch;
+  }
+
+  .comienzo__story-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-gold);
+    text-wrap: balance;
+  }
+
+  .comienzo__story-text {
+    white-space: pre-line;
+    font-size: var(--text-message-lg);
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 960px) {
+    .scene--comienzo {
+      padding-block: 148px 56px;
+    }
+
+    .comienzo__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-rows: auto 1fr;
+      column-gap: clamp(40px, 5vw, 80px);
+      row-gap: var(--space-20);
+    }
+
+    .comienzo__layout .scene__title {
+      font-size: min(7.4vw, 13svh, 124px);
+    }
+
+    .comienzo__aside {
+      gap: var(--space-24);
+    }
+
+    .comienzo__media {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .comienzo-photo {
+      max-block-size: 68svh;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "el-hilo-de-luz",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/miniaturas.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/miniaturas.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "fotos": "node scripts/procesar-fotos.mjs && node scripts/miniaturas.mjs",
+    "organizar": "node scripts/organizar-fotos.mjs"
+  },
+  "dependencies": {
+    "@fontsource/antonio": "^5.2.5",
+    "@fontsource/inter": "^5.2.5",
+    "gsap": "^3.12.7"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

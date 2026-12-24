@@ -1,0 +1,56 @@
+@layer tokens {
+  :root {
+    /* Tipografía local */
+    --font-display: 'Antonio', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Escala tipográfica */
+    --text-caption: 0.75rem;
+    --text-control: 0.875rem;
+    --text-message: 1.125rem;
+    --text-message-lg: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+
+    /* Títulos gigantes */
+    --text-title-display: clamp(72px, 24vw, 195px);
+    --text-title-medium: clamp(64px, 18.5vw, 172px);
+    --text-title-long: clamp(48px, 15vw, 144px);
+
+    /* Interlineados */
+    --leading-title: 0.98;
+    --leading-body: 1.5;
+    --leading-control: 1.2;
+
+    /* Tracking */
+    --tracking-display: 0;
+    --tracking-heading: -0.01em;
+    --tracking-label: 0.02em;
+
+    /* Espaciado */
+    --space-4: 4px;
+    --space-6: 6px;
+    --space-8: 8px;
+    --space-10: 10px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-20: 20px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-42: 42px;
+    --space-section-y: clamp(40px, 8svh, 96px);
+    --space-gutter: clamp(16px, 4.5vw, 48px);
+
+    /* Radios */
+    --radius-card: 6px;
+    --radius-photo: 6px;
+    --radius-pill: 9999px;
+
+    /* Movimiento */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.25, 1);
+
+    /* Layout y accesibilidad */
+    --nav-height: 60px;
+    --page-max-width: 1440px;
+    --touch-target-min: 44px;
+  }
+}

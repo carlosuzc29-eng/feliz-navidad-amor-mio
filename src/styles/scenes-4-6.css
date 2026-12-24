@@ -1,0 +1,654 @@
+@layer scenes {
+  .scene__header--split {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-12) var(--space-42);
+  }
+
+  .scene__header--split .scene__message {
+    padding-block-end: 0.5em;
+  }
+
+  /* =========================================================
+   * ESCENA 4: ¿ADIVINAS?
+   * ========================================================= */
+  .quiz__question {
+    font-size: clamp(22px, 2.4vw, 34px);
+    line-height: 1.35;
+    margin-block-start: var(--space-8);
+    max-inline-size: 24ch;
+    padding-block-end: 0.4em;
+    color: var(--text-body);
+    text-wrap: balance;
+  }
+
+  .quiz__body {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .quiz__options {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .quiz__option {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    padding: var(--space-16) var(--space-20);
+    min-block-size: 92px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    background-color: var(--surface-card);
+    color: var(--text-body);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      opacity 0.3s ease;
+  }
+
+  .quiz__bulb {
+    flex: none;
+    inline-size: 60px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .quiz__option:hover:not(:disabled) {
+      border-color: var(--color-gold);
+      transform: translateY(-3px);
+    }
+  }
+
+  .quiz__option[data-state='wrong'] {
+    border-color: var(--color-wrong);
+  }
+
+  .quiz__option[data-state='correct'] {
+    background-color: var(--surface-off);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    box-shadow: 0 0 0 1px var(--color-gold-glow);
+    cursor: default;
+  }
+
+  .quiz__option[data-state='dimmed'] {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  .quiz__feedback {
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.45;
+    max-inline-size: 48ch;
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  .quiz__feedback[data-state='wrong'] {
+    color: var(--color-wrong);
+  }
+
+  .quiz__footer {
+    scroll-margin-block-end: var(--space-24);
+    min-block-size: 52px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 900px) {
+    .quiz__options {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-20);
+    }
+
+    .quiz__option {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-block-size: clamp(180px, 27svh, 250px);
+      padding: 0 var(--space-24) var(--space-24);
+      font-size: 1.5rem;
+    }
+
+    /* Cada opción cuelga de su propio cable */
+    .quiz__bulb {
+      inline-size: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .quiz__bulb::before {
+      content: '';
+      inline-size: 2px;
+      block-size: 28px;
+      background-color: currentColor;
+    }
+  }
+
+  .botanical-watermark--quiz {
+    inset-block-start: 60px;
+    inset-inline-end: -120px;
+  }
+
+  /* =========================================================
+   * ESCENA 5: LO QUE AMO DE TI — cinco regalos envueltos
+   * ========================================================= */
+  .gifts {
+    inline-size: 100%;
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .gift {
+    position: relative;
+    display: grid;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+    background-color: var(--surface-card);
+  }
+
+  .gift > * {
+    grid-area: 1 / 1;
+  }
+
+  .gift__inside {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .gift__photo {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .gift__text {
+    margin-block: auto;
+    padding: var(--space-24);
+    min-block-size: 112px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text-body);
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .gift[data-opened='false'] .gift__inside {
+    visibility: hidden;
+  }
+
+  .gift__wrap {
+    appearance: none;
+    position: relative;
+    z-index: 1;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-card);
+  }
+
+  .gift__wrap:focus-visible {
+    outline-offset: -6px;
+  }
+
+  /* Envolturas alternadas: verde #1F6B4A, crema #FFF4E0 y vino oscuro #5E0F1C */
+  .gift__half {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 50.2%;
+    background-color: var(--color-tree-green);
+    color: var(--color-tree-green-pattern);
+    transition: transform 0.75s var(--ease-in-out) 0.12s;
+  }
+
+  .gift:nth-child(3n + 2) .gift__half {
+    background-color: var(--color-cream);
+    color: var(--color-cream-pattern);
+  }
+
+  .gift:nth-child(3n) .gift__half {
+    background-color: var(--color-wine-dark);
+    color: var(--color-wine-dark-pattern);
+  }
+
+  .gift__half svg {
+    fill: currentColor;
+    max-inline-size: none;
+  }
+
+  /* La cinta vertical dorada se parte por el centro al abrir */
+  .gift__half::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inline-size: 15px;
+    background-color: var(--color-gold);
+  }
+
+  .gift__half--left {
+    inset-inline-start: 0;
+  }
+
+  .gift__half--left::after {
+    inset-inline-end: 0;
+  }
+
+  .gift__half--right {
+    inset-inline-end: 0;
+  }
+
+  .gift__half--right::after {
+    inset-inline-start: 0;
+  }
+
+  .gift__bow {
+    position: relative;
+    inline-size: min(46%, 176px);
+    transition:
+      transform 0.3s var(--ease-out),
+      opacity 0.2s ease;
+  }
+
+  .gift__bow svg {
+    inline-size: 100%;
+    block-size: auto;
+    fill: var(--color-gold);
+    stroke: var(--surface-off);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    overflow: visible;
+  }
+
+  .gift__bow-line {
+    fill: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gift__wrap:hover:not(:disabled) .gift__bow {
+      transform: scale(1.07) rotate(-3deg);
+    }
+  }
+
+  .gift__wrap:active:not(:disabled) .gift__bow {
+    transform: scale(0.94);
+  }
+
+  .gift[data-opened='true'] .gift__wrap {
+    pointer-events: none;
+  }
+
+  .gift[data-opened='true'] .gift__half--left {
+    transform: translateX(-101%);
+  }
+
+  .gift[data-opened='true'] .gift__half--right {
+    transform: translateX(101%);
+  }
+
+  .gift[data-opened='true'] .gift__bow {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+
+  @media (min-width: 680px) {
+    .gifts {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-20);
+    }
+
+    .gift {
+      grid-column: span 3;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .gift {
+      grid-column: span 2;
+    }
+
+    .gift:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+
+    .gift:nth-child(n + 4) .gift__inside {
+      flex-direction: row;
+    }
+
+    .gift:nth-child(n + 4) .gift__photo {
+      inline-size: 50%;
+      aspect-ratio: 4 / 5;
+    }
+
+    .gift:nth-child(n + 4) .gift__text {
+      flex: 1;
+      font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+      line-height: 1.35;
+    }
+  }
+
+  .botanical-watermark--razones {
+    inset-block-end: -60px;
+    inset-inline-end: -130px;
+    rotate: -20deg;
+  }
+
+  /* =========================================================
+   * ESCENA 6: TIMBA
+   * ========================================================= */
+  .scene--timba {
+    padding-block-end: 0;
+    justify-content: flex-start;
+  }
+
+  .timba__subtitle {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 44px);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-gold);
+    padding-block-end: 0.2em;
+    text-wrap: balance;
+  }
+
+  .timba__spread {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+    align-items: center;
+  }
+
+  .timba-photo--hero {
+    inline-size: 100%;
+    aspect-ratio: 4 / 5;
+    max-block-size: 72svh;
+  }
+
+  .timba__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+    max-inline-size: 52ch;
+  }
+
+  .timba__text {
+    white-space: pre-line;
+    font-size: var(--text-message-lg);
+    line-height: var(--leading-body);
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  .timba__paw-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  .timba__paw-btn svg {
+    inline-size: 22px;
+    block-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .timba__paw-msg {
+    background-color: var(--surface-card);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-card);
+    padding: var(--space-16) var(--space-24);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.15;
+    color: var(--color-gold);
+    text-wrap: balance;
+  }
+
+  .timba__outro {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding: clamp(40px, 7svh, 72px) 0 clamp(56px, 9svh, 96px);
+    inline-size: 100%;
+  }
+
+  .botanical-watermark--timba-left {
+    inset-block-start: 10%;
+    inset-inline-start: -90px;
+    rotate: -18deg;
+    inline-size: clamp(190px, 26vw, 360px);
+  }
+
+  .botanical-watermark--timba-right {
+    inset-block-end: 26%;
+    inset-inline-end: -80px;
+    rotate: 22deg;
+    inline-size: clamp(200px, 28vw, 380px);
+  }
+
+  @media (min-width: 900px) {
+    .timba__spread {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(40px, 5vw, 84px);
+    }
+  }
+
+  /* =========================================================
+   * ESCENA 7: LA CARTA
+   * ========================================================= */
+  .scene--carta {
+    background-color: var(--surface-off);
+  }
+
+  .scene--carta .botanical-watermark {
+    color: var(--color-watermark-off);
+  }
+
+  .carta__inner {
+    align-items: center;
+    gap: var(--space-32);
+  }
+
+  .carta__header {
+    align-items: center;
+  }
+
+  .carta__envelope-wrap {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .carta-envelope {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    inline-size: min(94%, 520px, 54svh);
+    cursor: pointer;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .scene--carta[data-opened='false'] .carta-envelope:hover {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+  }
+
+  .scene--carta[data-opened='true'] .carta-envelope {
+    cursor: default;
+  }
+
+  .carta-envelope__svg {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+    stroke: var(--color-gold);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  /* Sobre: solapas en rojo vino, bordes dorados y sello dorado */
+  .env-back { fill: var(--color-wine-dark); }
+  .env-sheet { fill: var(--surface-card); }
+  .env-lines { fill: none; stroke: var(--border-soft); }
+  .env-side { fill: var(--color-wine-dark); }
+  .env-front { fill: var(--color-wine); }
+  .env-flap { fill: var(--color-wine); }
+
+  .carta-envelope__seal circle {
+    fill: var(--color-gold);
+    stroke: none;
+  }
+
+  .carta-envelope__seal path {
+    fill: var(--surface-off);
+    stroke: none;
+  }
+
+  .carta-envelope__seal {
+    transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
+    transform-origin: 260px 196px;
+  }
+
+  .scene--carta[data-opened='false'] .carta-envelope__seal {
+    animation: seal-gleam 3s ease-in-out infinite;
+  }
+
+  @keyframes seal-gleam {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: drop-shadow(0 0 6px var(--color-gold-glow));
+    }
+    50% {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 14px var(--color-gold-glow-strong));
+    }
+  }
+
+  .carta-envelope__flap {
+    transform-origin: 260px 2px;
+    transition: transform 0.6s var(--ease-in-out);
+  }
+
+  .carta-envelope__sheet {
+    transition: transform 0.7s var(--ease-out) 0.35s;
+  }
+
+  .scene--carta[data-opened='true'] .carta-envelope__seal {
+    opacity: 0;
+  }
+
+  .scene--carta[data-opened='true'] .carta-envelope__flap {
+    transform: scaleY(0);
+  }
+
+  .scene--carta[data-opened='true'] .carta-envelope__sheet {
+    transform: translateY(-18px);
+  }
+
+  .carta__envelope-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+    min-block-size: 44px;
+    margin-block-start: var(--space-24);
+  }
+
+  .scene--carta[data-opened='true'] .carta__envelope-footer {
+    display: none;
+  }
+
+  /* La hoja sale del sobre y lo cubre: verde pino #183D2F */
+  .carta-paper {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 760px;
+    margin-block-start: clamp(-240px, -42vw, -150px);
+    padding: clamp(28px, 6vw, 72px);
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    outline: 1px dotted var(--color-gold);
+    outline-offset: -12px;
+  }
+
+  .carta-paper > .dotted-rule {
+    display: none;
+  }
+
+  .carta-paper__paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3em;
+    font-size: clamp(18px, 1.06rem + 0.25vw, 20px);
+    color: var(--text-body);
+  }
+
+  .carta-paper__paragraph {
+    line-height: 1.7;
+    color: var(--text-body);
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .carta-paper__paragraph--highlight {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(32px, 5.2vw, 52px);
+    line-height: 1.14;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-gold);
+    text-wrap: balance;
+    margin-block: 0.25em;
+  }
+
+  .carta-paper__signature {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 60px);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-gold);
+    white-space: pre-line;
+    margin-block: var(--space-42) var(--space-32);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .botanical-watermark--carta {
+    inset-block-start: 40px;
+    inset-inline-start: -110px;
+  }
+}

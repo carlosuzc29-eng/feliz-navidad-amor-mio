@@ -1,0 +1,782 @@
+@layer reset, tokens, base, components, scenes, motion, utilities;
+
+@import './tokens.css';
+@import './scenes-1-2.css';
+@import './scene-3.css';
+@import './scenes-4-6.css';
+@import './scene-7.css';
+@import './motion.css';
+@import './gate.css';
+
+@layer tokens {
+  :root {
+    /* Paleta navideña */
+    --color-pine-dark: #0F2A20;
+    --color-wine: #8E1B2C;
+    --color-pine: #183D2F;
+    --color-pine-border: #2F6B52;
+    --color-gold: #F6C667;
+    --color-cream: #FFF4E0;
+    --color-wrong: #FF8A7A;
+
+    /* Acentos de regalos, árbol, marcas de agua y confeti */
+    --color-tree-green: #1F6B4A;
+    --color-tree-green-pattern: #155238;
+    --color-cream-pattern: #EAD8B8;
+    --color-wine-dark: #5E0F1C;
+    --color-wine-dark-pattern: #751525;
+    --color-confetti-red: #D9485A;
+    --color-watermark-off: #163B2D;
+    --color-watermark-lit: #731423;
+    --color-watermark-card: #123125;
+    --color-backdrop: rgba(15, 42, 32, 0.92);
+    --color-gold-glow: rgba(246, 198, 103, 0.32);
+    --color-gold-glow-strong: rgba(246, 198, 103, 0.55);
+    --color-cream-glow: rgba(255, 244, 224, 0.38);
+
+    /* Superficies y roles semánticos */
+    --surface-off: var(--color-pine-dark);
+    --surface-lit: var(--color-wine);
+    --surface-card: var(--color-pine);
+    --text-body: var(--color-cream);
+    --text-accent: var(--color-gold);
+    --text-on-gold: var(--color-pine-dark);
+    --border-accent: var(--color-gold);
+    --border-soft: var(--color-pine-border);
+  }
+}
+
+@layer reset {
+  :where(
+    html,
+    body,
+    main,
+    section,
+    article,
+    header,
+    footer,
+    nav,
+    aside,
+    div,
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    ul,
+    ol,
+    li,
+    figure,
+    figcaption,
+    button,
+    a,
+    input,
+    textarea,
+    img,
+    svg
+  ) {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure {
+    margin: 0;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-off);
+    color: var(--text-body);
+    color-scheme: dark;
+    font-family: var(--font-body);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-block-size: 100svh;
+    background-color: var(--surface-off);
+    color: var(--text-body);
+    font-size: var(--text-message);
+    line-height: var(--leading-body);
+    text-align: start;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--text-on-gold);
+  }
+
+  :where(a:any-link, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+
+  /* Los títulos reciben el foco por código al avanzar: no necesitan contorno */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .story {
+    inline-size: 100%;
+  }
+
+  .scene {
+    position: relative;
+    min-block-size: 100svh;
+    inline-size: 100%;
+    background-color: var(--surface-lit);
+    padding-block: clamp(156px, 20svh, 216px) clamp(72px, 12svh, 128px);
+    padding-inline: var(--space-gutter);
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .scene[hidden] {
+    display: none;
+  }
+
+  .scene__inner {
+    inline-size: 100%;
+    max-inline-size: var(--page-max-width);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(36px, 6svh, 64px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .scene__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+    inline-size: 100%;
+  }
+
+  /* Títulos gigantes estilo cartel, respetando line-height >= 0.95 para tildes y Ñ */
+  .scene__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-title-display);
+    line-height: var(--leading-title);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    max-inline-size: 100%;
+    padding-block: 0.04em;
+  }
+
+  .scene__title--medium {
+    font-size: var(--text-title-medium);
+  }
+
+  .scene__title--long {
+    font-size: var(--text-title-long);
+  }
+
+  .scene__body {
+    inline-size: 100%;
+    max-inline-size: 60ch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-20);
+  }
+
+  .scene__message {
+    font-size: var(--text-message-lg);
+    line-height: var(--leading-body);
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  .scene__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-12);
+    margin-block-start: var(--space-8);
+  }
+
+  /* Línea punteada reutilizable */
+  .dotted-rule {
+    inline-size: 100%;
+    border: 0;
+    border-block-start: 1px dotted var(--border-accent);
+    margin: 0;
+  }
+
+  /* Píldora de instrucción */
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-10) var(--space-20);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-accent);
+    background-color: var(--surface-card);
+    color: var(--text-body);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: var(--leading-control);
+  }
+
+  .pill-badge--solid {
+    background-color: var(--color-gold);
+    color: var(--text-on-gold);
+    border-color: var(--color-gold);
+  }
+
+  .btn-pill,
+  .btn-round {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-10);
+    min-block-size: 52px;
+    padding: var(--space-12) 28px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-accent);
+    background-color: transparent;
+    color: var(--text-body);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: var(--leading-control);
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.16s var(--ease-out);
+  }
+
+  .btn-round {
+    inline-size: 48px;
+    min-block-size: 48px;
+    padding: 0;
+    color: var(--color-gold);
+  }
+
+  .btn-pill--primary {
+    background-color: var(--color-gold);
+    color: var(--text-on-gold);
+  }
+
+  .btn-pill:active:not(:disabled),
+  .btn-round:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn-pill:disabled,
+  .btn-round:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-pill--primary:hover:not(:disabled) {
+      background-color: var(--surface-off);
+      color: var(--color-gold);
+    }
+
+    .btn-pill--ghost:hover:not(:disabled),
+    .btn-round:hover:not(:disabled) {
+      background-color: var(--color-gold);
+      color: var(--text-on-gold);
+    }
+
+    .continue__btn:hover svg {
+      transform: translateY(4px);
+    }
+  }
+
+  .continue__btn svg {
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  /* Enlace discreto ("Seguir" tras 12s de inactividad / "Volver a empezar") */
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-target-min);
+    padding-block: var(--space-8);
+    padding-inline: var(--space-12);
+    border: 0;
+    background-color: transparent;
+    color: var(--text-body);
+    font-family: var(--font-body);
+    font-size: var(--text-control);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .btn-link:hover {
+    color: var(--color-gold);
+  }
+
+  /* Tarjeta plana reutilizable */
+  .surface-card {
+    background-color: var(--surface-card);
+    color: var(--text-body);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    padding: var(--space-16);
+  }
+
+  /* La luz que llena cada sección: verde pino oscuro -> rojo vino */
+  .has-flood {
+    background-color: var(--surface-off);
+  }
+
+  .flood {
+    position: absolute;
+    inset: 0;
+    background-color: var(--surface-lit);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-lit='true'] > .flood {
+    opacity: 1;
+  }
+
+  /* Atmósfera ambiental navideña (motas doradas y nieve suave) */
+  .atmosphere-canvas {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Bombillo compartido artesanal con halo cálido, núcleo incandescente y destello vivo */
+  .bulb {
+    display: inline-block;
+    color: var(--color-gold);
+  }
+
+  .bulb svg {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: filter 0.45s ease;
+  }
+
+  .bulb__halo {
+    fill: var(--color-gold-glow);
+    stroke: none;
+    opacity: 0;
+    transform: scale(0.55);
+    transform-origin: 56px 51px;
+    transition:
+      opacity 0.55s var(--ease-out),
+      transform 0.65s var(--ease-out);
+  }
+
+  .bulb__cap {
+    fill: var(--surface-off);
+  }
+
+  .bulb__glass {
+    transition: fill 0.32s ease;
+  }
+
+  .bulb__core {
+    fill: var(--color-cream);
+    stroke: none;
+    opacity: 0;
+    transform: scale(0.4);
+    transform-origin: 56px 50px;
+    transition:
+      opacity 0.4s ease,
+      transform 0.45s var(--ease-out);
+  }
+
+  .bulb__glint {
+    stroke: var(--color-cream);
+    stroke-width: 2;
+    opacity: 0.42;
+    transition: opacity 0.3s ease;
+  }
+
+  .bulb__rays {
+    opacity: 0;
+    transform: scale(0.75);
+    transform-origin: 56px 51px;
+    transition:
+      opacity 0.35s ease,
+      transform 0.55s var(--ease-out);
+  }
+
+  .bulb__spark {
+    fill: var(--color-cream);
+    stroke: none;
+  }
+
+  .bulb[data-on='true'] svg {
+    filter: drop-shadow(0 0 14px var(--color-gold-glow-strong));
+  }
+
+  .bulb[data-on='true'] .bulb__halo {
+    opacity: 1;
+    transform: scale(1);
+    animation: bulb-breathe 3.6s ease-in-out infinite;
+  }
+
+  .bulb[data-on='true'] .bulb__glass {
+    fill: var(--color-gold);
+  }
+
+  .bulb[data-on='true'] .bulb__core {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  .bulb[data-on='true'] .bulb__glint {
+    opacity: 0.9;
+  }
+
+  .bulb[data-on='true'] .bulb__filament {
+    stroke: var(--surface-off);
+  }
+
+  .bulb[data-on='true'] .bulb__rays {
+    opacity: 1;
+    transform: scale(1);
+    animation: rays-shimmer 3.2s ease-in-out infinite;
+  }
+
+  @keyframes bulb-breathe {
+    0%,
+    100% {
+      opacity: 0.62;
+      transform: scale(0.95);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes rays-shimmer {
+    0%,
+    100% {
+      opacity: 0.82;
+      transform: scale(0.98);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  /* Guirnalda navideña entre escenas con halos y titileo orgánico */
+  .garland {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 128px;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .garland svg {
+    max-inline-size: none;
+    overflow: visible;
+  }
+
+  .garland__cable {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.75;
+    opacity: 0.85;
+  }
+
+  .garland__cap {
+    fill: var(--surface-off);
+    stroke: var(--color-gold);
+    stroke-width: 1.25;
+  }
+
+  .garland__glass {
+    fill: transparent;
+    stroke: var(--color-gold);
+    stroke-width: 1.5;
+    transition: fill 0.35s ease, stroke 0.35s ease;
+  }
+
+  .garland__halo {
+    fill: var(--color-gold-glow);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  .garland__dot {
+    fill: var(--color-cream);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .garland__bulb--cream .garland__halo {
+    fill: var(--color-cream-glow);
+  }
+
+  .garland__bulb[data-on='true'] .garland__glass {
+    fill: var(--color-gold);
+  }
+
+  .garland__bulb--cream[data-on='true'] .garland__glass {
+    fill: var(--color-cream);
+    stroke: var(--color-cream);
+  }
+
+  .garland__bulb[data-on='true'] .garland__halo {
+    opacity: 0.85;
+    animation: garland-twinkle var(--g-dur, 3.6s) ease-in-out var(--g-delay, 0s) infinite;
+  }
+
+  .garland__bulb[data-on='true'] .garland__dot {
+    opacity: 0.9;
+  }
+
+  @keyframes garland-twinkle {
+    0%,
+    100% {
+      opacity: 0.95;
+    }
+    50% {
+      opacity: 0.32;
+    }
+  }
+
+  /* El hilo: navegación fija con un bombillo por escena (8 escenas) */
+  .story-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    block-size: var(--nav-height);
+    background-color: var(--surface-off);
+    border-block-end: 1px dotted var(--border-accent);
+    display: flex;
+    justify-content: center;
+    transform: translateY(-101%);
+    visibility: hidden;
+    transition:
+      transform 0.5s var(--ease-out),
+      visibility 0s 0.5s;
+  }
+
+  .story-nav[data-visible='true'] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .story-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    inline-size: min(100%, 1380px);
+    display: flex;
+    padding-inline: var(--space-4);
+  }
+
+  body:has(.audio-toggle:not([hidden])) .story-nav__list {
+    margin-inline-end: 56px;
+  }
+
+  .story-nav__item {
+    position: relative;
+    flex: 1;
+    min-inline-size: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .story-nav__cable {
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-start: 50%;
+    inline-size: 100%;
+    block-size: 20px;
+    fill: none;
+    stroke: var(--border-soft);
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+
+  .story-nav__cable path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .story-nav__item:has([data-done='true']) .story-nav__cable {
+    stroke: var(--color-gold);
+  }
+
+  .story-nav__item:last-child .story-nav__cable {
+    display: none;
+  }
+
+  .story-nav__btn {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--color-gold);
+    padding: 8px 2px 0;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    cursor: pointer;
+  }
+
+  .story-nav__btn svg {
+    flex-shrink: 0;
+    fill: var(--surface-off);
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transform-origin: 50% 0;
+    transition:
+      fill 0.3s ease,
+      transform 0.3s var(--ease-out);
+  }
+
+  /* Escenas bloqueadas: crema con menor opacidad, legibles sobre #0F2A20 */
+  .story-nav__btn:disabled {
+    color: var(--color-cream);
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  .story-nav__btn[data-done='true'] svg {
+    fill: var(--color-gold);
+    filter: drop-shadow(0 0 6px var(--color-gold-glow-strong));
+  }
+
+  .story-nav__btn[aria-current] svg {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 8px var(--color-gold-glow-strong));
+  }
+
+  .story-nav__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1024px) {
+    .story-nav__list {
+      padding-inline: var(--space-16);
+    }
+
+    .story-nav__btn {
+      padding-block: 6px 4px;
+      padding-inline: var(--space-6);
+      gap: 3px;
+    }
+
+    .story-nav__label {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      clip-path: none;
+      overflow: visible;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--color-cream);
+      background-color: var(--surface-off);
+      padding-inline: 4px;
+    }
+
+    .story-nav__btn[aria-current] .story-nav__label,
+    .story-nav__btn[data-done='true'] .story-nav__label {
+      color: var(--color-gold);
+    }
+
+    .story-nav__btn[aria-current] svg {
+      transform: scale(1.18);
+    }
+  }
+
+  .continue[hidden] {
+    display: none;
+  }
+}
+
+@layer utilities {
+  [hidden] {
+    display: none !important;
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

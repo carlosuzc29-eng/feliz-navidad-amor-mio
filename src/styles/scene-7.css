@@ -1,0 +1,593 @@
+@layer scenes {
+  /* =========================================================
+   * ESCENA 8: NUESTRO ÁRBOL
+   * ========================================================= */
+  .scene--arbol {
+    padding: var(--nav-height) var(--space-gutter) clamp(48px, 7svh, 88px);
+    justify-content: flex-start;
+  }
+
+  .arbol__stage {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    max-inline-size: 1240px;
+    margin-inline: auto;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-24);
+  }
+
+  .arbol__panel {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-20);
+    text-align: center;
+  }
+
+  /* Todas las posiciones internas dependen de la proporción 360:440 */
+  .arbol-canvas {
+    position: relative;
+    inline-size: min(100%, 420px, calc(60svh * 360 / 440));
+    aspect-ratio: 360 / 440;
+  }
+
+  @media (min-width: 960px) {
+    .arbol__stage {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 88px);
+      min-block-size: calc(100svh - var(--nav-height) - clamp(48px, 7svh, 88px));
+    }
+
+    .arbol-canvas {
+      align-self: start;
+      inline-size: min(100%, calc((100svh - var(--nav-height) - 40px) * 360 / 440));
+    }
+
+    .arbol__panel {
+      align-items: flex-start;
+      text-align: start;
+    }
+  }
+
+  /* Árbol verde #1F6B4A con bordes y luces doradas para resaltar sobre el rojo vino */
+  .arbol-svg__tier {
+    fill: var(--color-tree-green);
+    stroke: var(--color-gold);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+
+  .arbol-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .arbol-svg__guide {
+    fill: none;
+    stroke: var(--border-soft);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .arbol-svg__wire {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .arbol-svg__garland {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .arbol-svg__trunk {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+  }
+
+  /* Luces cálidas sobre las guirnaldas: halo dorado + punto luminoso + rayos */
+  .arbol-light__halo {
+    fill: var(--color-gold-glow-strong);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .arbol-light__dot {
+    fill: var(--color-tree-green);
+    stroke: var(--color-gold);
+    stroke-width: 1.5;
+    transition: fill 0.28s ease;
+  }
+
+  .arbol-light__rays {
+    stroke: var(--color-gold);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .arbol-light[data-lit='true'] .arbol-light__halo {
+    opacity: 0.72;
+  }
+
+  .arbol-light[data-lit='true'] .arbol-light__dot {
+    fill: var(--color-gold);
+  }
+
+  .arbol-light[data-lit='true'] .arbol-light__rays {
+    opacity: 1;
+  }
+
+  @keyframes light-twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.42;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arbol-light[data-twinkle='true'] {
+      animation-name: light-twinkle;
+      animation-duration: var(--twinkle-duration, 4.4s);
+      animation-delay: var(--twinkle-delay, 0s);
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+  }
+
+  /* Capa interactiva de adornos + estrella alineada 1:1 sobre el SVG */
+  .arbol-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Estrella dorada en la cima del árbol */
+  .arbol-star {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    transform: translate(-50%, -50%);
+    min-inline-size: 52px;
+    min-block-size: 52px;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-gold);
+    cursor: pointer;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arbol-star[hidden] {
+    display: none;
+  }
+
+  .arbol-star[data-lit='true'] {
+    cursor: default;
+  }
+
+  .arbol-star__svg {
+    inline-size: 46px;
+    block-size: 46px;
+    overflow: visible;
+  }
+
+  .arbol-star__shape {
+    fill: var(--surface-off);
+    stroke: var(--color-gold);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    transition: fill 0.3s ease;
+  }
+
+  .arbol-star__rays {
+    stroke: var(--color-gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .arbol-star[data-lit='true'] .arbol-star__shape {
+    fill: var(--color-gold);
+    filter: drop-shadow(0 0 12px var(--color-gold-glow-strong));
+  }
+
+  .arbol-star[data-lit='true'] .arbol-star__rays {
+    opacity: 1;
+    animation: rays-shimmer 2.8s ease-in-out infinite;
+  }
+
+  @keyframes star-pulse {
+    0%,
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arbol-star[data-lit='false']:not([hidden]) {
+      animation: star-pulse 2s ease-in-out infinite;
+    }
+  }
+
+  /* Adornos circulares: mínimo 44px, borde dorado y gancho */
+  .arbol-ornament-anchor {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .arbol-ornament {
+    appearance: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--touch-target-min);
+    min-block-size: var(--touch-target-min);
+    inline-size: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 2px solid var(--color-gold);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-card);
+    color: var(--color-gold);
+    cursor: pointer;
+    pointer-events: auto;
+    transform-origin: 50% -7px;
+    overflow: visible;
+  }
+
+  .arbol-ornament[hidden] {
+    display: none;
+  }
+
+  /* Pequeño gancho dorado superior del adorno */
+  .arbol-ornament__hook {
+    position: absolute;
+    inset-block-start: -9px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    inline-size: 12px;
+    block-size: 9px;
+    pointer-events: none;
+  }
+
+  .arbol-ornament__img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+  }
+
+  /* Título y prompt */
+  .arbol__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(64px, 11vw, 144px);
+    text-wrap: balance;
+    line-height: 1.2;
+    letter-spacing: var(--tracking-heading);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin: 0;
+  }
+
+  .scene--arbol[data-lit='true'] .arbol__heading {
+    line-height: 1.02;
+  }
+
+  .arbol__prompt {
+    font-size: var(--text-message-lg);
+    line-height: var(--leading-body);
+    color: var(--text-body);
+    max-inline-size: 40ch;
+    text-wrap: balance;
+  }
+
+  /* Píldoras de años */
+  .arbol-controls {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: inherit;
+    gap: var(--space-20);
+  }
+
+  .arbol-pills {
+    inline-size: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-8);
+  }
+
+  .arbol-pills--scroll {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-block-end: var(--space-6);
+    touch-action: pan-x pan-y;
+    scrollbar-color: var(--color-gold) var(--surface-card);
+    scrollbar-width: thin;
+  }
+
+  .arbol-year-pill {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    padding-inline: var(--space-16);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arbol-year-pill[data-hung='true'] {
+    background-color: var(--surface-card);
+    border-color: var(--border-soft);
+    color: var(--text-body);
+    opacity: 0.72;
+  }
+
+  .arbol-controls__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+  }
+
+  /* Mensaje de cierre tras encender el árbol */
+  .arbol-closing {
+    max-inline-size: 44ch;
+  }
+
+  .arbol-closing[hidden] {
+    display: none;
+  }
+
+  .arbol-closing__message {
+    font-size: clamp(20px, 1.9vw, 28px);
+    line-height: 1.45;
+    color: var(--text-body);
+    text-wrap: balance;
+  }
+
+  /* Regalo opcional al pie del árbol */
+  .arbol-gift {
+    inline-size: 100%;
+    max-inline-size: 56ch;
+    display: flex;
+    flex-direction: column;
+    align-items: inherit;
+    gap: var(--space-16);
+  }
+
+  .arbol-gift[hidden] {
+    display: none;
+  }
+
+  .arbol-gift__trigger {
+    appearance: none;
+    border: 1.5px solid var(--color-gold);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-card);
+    color: var(--text-body);
+    min-block-size: 56px;
+    min-inline-size: 160px;
+    padding: var(--space-10) var(--space-24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .arbol-gift__trigger:hover:not(:disabled) {
+    background-color: var(--color-gold);
+    color: var(--text-on-gold);
+  }
+
+  .arbol-gift__trigger:disabled {
+    cursor: default;
+    opacity: 0.82;
+  }
+
+  .arbol-gift__svg {
+    inline-size: 32px;
+    block-size: 32px;
+    color: var(--color-gold);
+    overflow: visible;
+    flex-shrink: 0;
+  }
+
+  .arbol-gift__trigger:hover:not(:disabled) .arbol-gift__svg {
+    color: var(--text-on-gold);
+  }
+
+  .arbol-gift__box {
+    fill: var(--surface-off);
+  }
+
+  .arbol-gift__lid {
+    transform-origin: 16px 12px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arbol-gift__lid {
+      transition: transform 0.45s ease;
+    }
+  }
+
+  .arbol-gift[data-opened='true'] .arbol-gift__lid {
+    transform: translateY(-6px) rotate(-10deg);
+  }
+
+  .arbol-gift__surprise {
+    inline-size: 100%;
+    background-color: var(--surface-card);
+    border: 1px dotted var(--color-gold);
+    border-radius: var(--radius-card);
+    padding: var(--space-24);
+    font-size: var(--text-message-lg);
+    line-height: var(--leading-body);
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  .arbol-gift__surprise[hidden] {
+    display: none;
+  }
+
+  /* Enlace discreto "Volver a empezar" al final */
+  .arbol-restart {
+    padding-inline: 0;
+  }
+
+  /* Canvas plano para el confeti y lluvia de huellitas */
+  .confetti-canvas {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+    z-index: 35;
+  }
+
+  /* =========================================================
+   * MODAL DE RECUERDOS DEL AÑO (<dialog>) AL TOCAR UN ADORNO
+   * ========================================================= */
+  .year-modal {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-card);
+    background-color: var(--surface-card);
+    color: var(--text-body);
+    inline-size: min(94vw, 1000px);
+    max-block-size: 90svh;
+    overflow: auto;
+  }
+
+  .year-modal::backdrop {
+    background-color: var(--color-backdrop);
+  }
+
+  .year-modal__frame {
+    padding: var(--space-20);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .year-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .year-modal__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+    min-inline-size: 0;
+  }
+
+  .year-modal__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 6vw, 44px);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-heading);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .year-modal__close {
+    flex-shrink: 0;
+  }
+
+  .year-modal__message {
+    white-space: pre-line;
+    font-size: var(--text-message);
+    line-height: var(--leading-body);
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  /* Mosaico: cada foto conserva su proporción */
+  .year-modal__gallery {
+    columns: 2;
+    column-gap: var(--space-12);
+  }
+
+  @media (min-width: 700px) {
+    .year-modal__gallery {
+      columns: 3;
+    }
+  }
+
+  .year-modal__photo {
+    margin: 0 0 var(--space-12);
+    break-inside: avoid;
+    border-radius: var(--radius-photo);
+    overflow: hidden;
+    background-color: var(--surface-off);
+  }
+
+  .year-modal__img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: auto 3 / 4;
+  }
+
+  .botanical-watermark--arbol-left {
+    inset-block-end: -40px;
+    inset-inline-start: -160px;
+  }
+
+  .botanical-watermark--arbol-right {
+    inset-block-start: 0;
+    inset-inline-end: -120px;
+  }
+
+  @media (min-width: 960px) {
+    .arbol-pills:not(.arbol-pills--scroll) {
+      justify-content: flex-start;
+    }
+  }
+}
