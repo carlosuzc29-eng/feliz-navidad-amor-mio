@@ -149,15 +149,15 @@ export const content: ContenidoHistoria = {
     },
     titulo: 'La vida nos juntó de nuevo',
     texto:
-      'Nos conocimos una vez y cada quien siguió su camino. Tiempo después volvimos a encontrarnos, y desde ese momento todo ha sido más bonito.\n\nA veces pienso en todo lo que tuvo que pasar para que nos volviéramos a ver, y no le cambiaría nada, porque me trajo hasta ti.\n\nGracias por darnos esta oportunidad, mi amor. Estar contigo es lo mejor que me ha pasado.',
+      'Nuestra historia comenzó en 2016. Éramos mucho más jóvenes y tal vez no sabíamos muy bien lo que era amar, pero vivimos años maravillosos. Después, por cosas de la vida, nos separamos, y con el tiempo lo nuestro terminó.\n\nPero ese amor que nació sin buscarlo nunca se fue. La llama siguió ahí, encendida bajito, durante todos los años que estuvimos separados.\n\nMucho tiempo después, el destino nos volvió a cruzar en el camino. Y poco a poco esa llama fue despertando y creciendo, hasta llegar a lo que somos hoy.\n\nVolver a coincidir contigo es lo mejor que me ha pasado en la vida. Entre risas, lágrimas y caricias, haces que mi vida se sienta completa.',
   },
 
   anios: [
     {
       anio: 2022,
-      titulo: 'Donde empezó todo',
+      titulo: 'Donde volvimos a empezar',
       mensaje:
-        'Al principio solo quería verte una vez más. Después otra, y otra, hasta que me di cuenta de que ya no quería pasar un día sin ti.\n\nMe enamoré casi sin darme cuenta, y hoy volvería a hacerlo todo igual.',
+        'Ya no éramos los mismos muchachos de 2016. Habíamos crecido, cada uno por su lado, pero bastó volver a estar cerca para entender que lo que sentíamos seguía vivo.\n\nVolvimos poco a poco, con más madurez y con el corazón abierto. Y ese año comprendí que hay amores que no terminan, solo esperan su momento.',
       fotoPrincipal: '2022/foto-05.webp',
       fotos: [
         {
@@ -344,9 +344,9 @@ export const content: ContenidoHistoria = {
     },
     {
       anio: 2023,
-      titulo: 'Nuestras primeras aventuras',
+      titulo: 'Nuevas aventuras juntos',
       mensaje:
-        'En cada viaje y en cada paseo te fui conociendo más, y mientras más te conocía, más me enamoraba.\n\nEn tus abrazos encontré una paz que no sabía que me hacía falta. Desde entonces, cuando algo sale mal, lo único que quiero es llegar a ti.',
+        'Este año te volví a descubrir. Te vi emocionarte frente a las montañas, meterte feliz a un río y buscar mi abrazo cuando el frío apretaba.\n\nY en medio de todo eso me di cuenta de que ya no podía imaginar mi vida sin ti.',
       fotoPrincipal: '2023/foto-10.webp',
       fotos: [
         {
@@ -858,9 +858,9 @@ export const content: ContenidoHistoria = {
     },
     {
       anio: 2024,
-      titulo: 'Un año lleno de viajes',
+      titulo: 'Contigo, a cualquier lugar',
       mensaje:
-        'Vivimos muchísimas cosas este año, pero lo que más guardo en el corazón es cómo me sentí a tu lado: querido, acompañado y en casa.\n\nGracias por quedarte también en los días que no fueron fáciles. Ahí entendí que lo nuestro es de verdad.',
+        'Recorrimos carreteras largas, llegamos hasta el mar y volvimos a nuestras montañas. A veces te quedabas dormida en el camino, y yo te miraba pensando en lo afortunado que soy.\n\nEse año entendí que no me importa tanto a dónde vamos. Donde estés tú, ahí quiero estar yo.',
       fotoPrincipal: '2024/foto-29.webp',
       fotos: [
         {
@@ -1459,7 +1459,7 @@ export const content: ContenidoHistoria = {
       anio: 2025,
       titulo: 'Qué orgulloso estoy de ti',
       mensaje:
-        'Este año te vi graduarte, con esa sonrisa tan linda. Sé todo lo que te esforzaste, y verte lograrlo me llenó de orgullo.\n\nGracias por dejarme acompañarte en ese camino. Quiero estar en primera fila cada vez que cumplas un sueño, aplaudiéndote más fuerte que nadie.',
+        'Te vi con el birrete puesto y se me llenó el corazón. Yo sé cuánto te costó llegar hasta ahí, y todas las veces que seguiste adelante aunque estuvieras cansada.\n\nCuando encendimos juntos aquel globo rojo, pedí una sola cosa: estar a tu lado en cada sueño que cumplas.',
       fotoPrincipal: '2025/foto-13.webp',
       fotos: [
         {
@@ -1813,7 +1813,7 @@ export const content: ContenidoHistoria = {
       anio: 2026,
       titulo: 'Hoy te amo más',
       mensaje:
-        'Pensé que ya no se podía querer más a alguien, y cada día contigo me demuestra que sí. Te amo con más calma, con más fuerza y con más ganas que al principio.\n\nCon Timba y contigo tengo mi lugar favorito en el mundo. Y lo mejor de nosotros todavía está por venir.',
+        'Diez años después de aquel 2016, te sigo mirando con la misma ilusión. La diferencia es que ahora sí sé lo que es amar: es cuidarte, escucharte y elegirte también en los días difíciles.\n\nAquella llama que se mantuvo encendida bajito hoy ilumina toda mi vida.',
       fotoPrincipal: '2026/foto-20.webp',
       fotos: [
         {
@@ -2195,11 +2195,11 @@ export const content: ContenidoHistoria = {
   },
 
   razones: [
-    'Tu sonrisa. Cuando sonríes, me alegras el día completo.',
-    'Tu forma de ser. Contigo siempre me divierto y puedo ser yo mismo.',
-    'Tus besos y tus abrazos. Ahí es donde más tranquilo me siento.',
-    'Tu compañía. Contigo, hasta una salida a comer se vuelve un recuerdo bonito.',
-    'Tu corazón. Eres noble, cariñosa y haces felices a quienes te rodean.',
+    'Tu sonrisa. Puedo tener el peor de los días, y al verla siento que todo va a estar bien.',
+    'Tu autenticidad. Contigo puedo ser yo mismo, y me haces sentir amado tal como soy.',
+    'Tus besos. En ellos encuentro una calma que no encuentro en ningún otro lugar.',
+    'Tu compañía. Podemos pasar horas conversando, y siempre me quedo con ganas de más.',
+    'Tu corazón. Amas con una entrega que me inspira a ser mejor cada día.',
   ],
 
   fotosRazones: [
@@ -2214,7 +2214,7 @@ export const content: ContenidoHistoria = {
     titulo: 'Timba',
     subtitulo: 'El más consentido de la familia',
     texto:
-      'Con Timba nuestra familia está completa. Nos acompaña en los paseos, en los viajes y en los días de quedarnos en casa.\n\nMe encanta ver cómo lo cuidas y todo el amor que le das. Con ustedes dos soy muy feliz.',
+      'Timba nos llenó la vida de ternura. Con él somos una familia, y ningún paseo se siente igual si no está con nosotros.\n\nMe derrite ver cómo lo abrazas y cómo te busca. Ahí, en ustedes dos, está todo lo que quiero cuidar siempre.',
     boton: 'Toca la huellita',
     mensajeHuella: '¡Timba también te desea una feliz Navidad!',
     fotos: [
@@ -2233,23 +2233,21 @@ export const content: ContenidoHistoria = {
   carta: {
     parrafos: [
       'Mi Andrea Valentina:',
-      '# Eres el regalo más bonito que me ha dado la vida.',
-      'Hay cosas que siento todos los días y no siempre te digo. A veces por la prisa, a veces porque no encuentro las palabras. Esta Navidad quiero que las leas despacio y que las guardes contigo.',
-      'Cuando la vida nos juntó de nuevo, yo no sabía cuánto te necesitaba. Llegaste y todo se sintió más liviano. Contigo puedo estar cansado, tener miedo o equivocarme, y aun así sentir que estoy en el lugar correcto.',
-      'Gracias por tu amor, por tu paciencia y por estar conmigo en los días buenos y en los difíciles. Gracias por creer en mí, incluso cuando yo dejo de hacerlo.',
-      'Me siento muy afortunado de tenerte. Admiro lo inteligente, lo trabajadora y lo cariñosa que eres, y me encanta verte cumplir tus sueños. Ojalá un día puedas verte como yo te veo.',
-      '# Esta Navidad lo tengo todo, porque te tengo a ti.',
-      'Quiero que sigamos viajando, riéndonos, cuidando a Timba y construyendo la vida que soñamos. Quiero verte reír cuando seamos viejitos y seguir sintiendo lo mismo que siento hoy.',
-      'Si tuviera que vivir todo otra vez, volvería a encontrarte y volvería a elegirte a ti.',
-      'La vida nos juntó de nuevo, y yo voy a cuidar ese regalo todos los días.',
-      'Feliz Navidad, mi amor. Te amo muchísimo.',
+      '# Te amé cuando éramos unos muchachos, y hoy te amo sabiendo lo que significa.',
+      'Si en 2016 me hubieran dicho que diez años después te estaría escribiendo esta carta, me habría parecido un sueño. Pasamos por la distancia y por años enteros el uno sin el otro. Y aun así, aquí estamos.',
+      'Gracias por abrirme de nuevo la puerta de tu corazón. Gracias por tu paciencia, por abrazarme cuando no encuentro las palabras y por creer en mí, incluso en los días en que a mí me cuesta hacerlo.',
+      'Admiro a la mujer en la que te convertiste: tu nobleza, tu fuerza y la manera en que luchas por lo que quieres. Verte crecer es uno de los regalos más grandes que me ha dado la vida.',
+      '# Ya sé lo que es vivir sin ti. Por eso hoy te cuido como lo más valioso que tengo.',
+      'Quiero verte reír todos los días y abrazarte cuando algo te duela. Quiero seguir conociendo el mundo contigo, cuidar a Timba, construir nuestro hogar y envejecer a tu lado.',
+      'Esta Navidad no pido nada más. Lo que tanto quise ya lo tengo: a ti, conmigo.',
+      'Feliz Navidad, mi amor. Te amo con toda mi alma.',
     ],
-    firma: 'Eternamente siempre,\nCarlos',
+    firma: 'Siempre tuyo,\nCarlos',
   },
 
   cierre: {
     mensaje:
-      'Gracias por llenar mi vida de momentos felices. Que esta sea una de muchas Navidades juntos. Te amo, Andrea Valentina.',
+      'Cada una de estas luces es un momento que la vida nos regaló juntos. Que vengan muchas Navidades más a tu lado. Te amo, Andrea Valentina.',
     sorpresa:
       'Vale por una cita especial. Tú eliges el lugar y yo me encargo de todo lo demás. Puedes usarlo cuando quieras.',
   },
