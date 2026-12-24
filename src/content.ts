@@ -344,9 +344,9 @@ export const content: ContenidoHistoria = {
     },
     {
       anio: 2023,
-      titulo: 'Nuevas aventuras juntos',
+      titulo: 'Nuestro amor siguió creciendo',
       mensaje:
-        'Este año te volví a descubrir. Te vi emocionarte frente a las montañas, meterte feliz a un río y buscar mi abrazo cuando el frío apretaba.\n\nY en medio de todo eso me di cuenta de que ya no podía imaginar mi vida sin ti.',
+        'Ese amor que había despertado se hacía más fuerte con cada día a tu lado. Me enamoré de lo que recordaba de ti y también de todo lo nuevo que fui encontrando.\n\nEntendí que los años separados no pudieron con lo nuestro, porque lo que sentíamos había estado ahí todo ese tiempo, esperando por nosotros.',
       fotoPrincipal: '2023/foto-10.webp',
       fotos: [
         {
@@ -858,9 +858,9 @@ export const content: ContenidoHistoria = {
     },
     {
       anio: 2024,
-      titulo: 'Contigo, a cualquier lugar',
+      titulo: 'Contigo encontré mi hogar',
       mensaje:
-        'Recorrimos carreteras largas, llegamos hasta el mar y volvimos a nuestras montañas. A veces te quedabas dormida en el camino, y yo te miraba pensando en lo afortunado que soy.\n\nEse año entendí que no me importa tanto a dónde vamos. Donde estés tú, ahí quiero estar yo.',
+        'Este año entendí que la vida no nos juntó de nuevo por casualidad. Cada risa, cada abrazo y hasta cada lágrima nos fue uniendo más, y aquel amor de muchachos se convirtió en un amor más fuerte y más maduro, de esos que se quedan para siempre.\n\nA tu lado encontré mi paz, mi alegría y mi hogar. Y desde entonces, cuando pienso en mi futuro, siempre estás tú.',
       fotoPrincipal: '2024/foto-29.webp',
       fotos: [
         {
@@ -1459,7 +1459,7 @@ export const content: ContenidoHistoria = {
       anio: 2025,
       titulo: 'Qué orgulloso estoy de ti',
       mensaje:
-        'Te vi con el birrete puesto y se me llenó el corazón. Yo sé cuánto te costó llegar hasta ahí, y todas las veces que seguiste adelante aunque estuvieras cansada.\n\nCuando encendimos juntos aquel globo rojo, pedí una sola cosa: estar a tu lado en cada sueño que cumplas.',
+        'Te vi cumplir uno de tus sueños y sentí una felicidad inmensa, como si ese logro también fuera mío. Solo tú sabes todo lo que hubo detrás: el esfuerzo, el cansancio y esas ganas de no rendirte nunca. Yo tuve la dicha de acompañarte y de verte brillar.\n\nEse día confirmé lo que siempre he sabido: que eres capaz de lograr todo lo que te propongas. Te admiro con todo mi corazón, y quiero estar a tu lado en cada sueño que te falta por cumplir.',
       fotoPrincipal: '2025/foto-13.webp',
       fotos: [
         {
@@ -2198,7 +2198,7 @@ export const content: ContenidoHistoria = {
     'Tu sonrisa. Puedo tener el peor de los días, y al verla siento que todo va a estar bien.',
     'Tu autenticidad. Contigo puedo ser yo mismo, y me haces sentir amado tal como soy.',
     'Tus besos. En ellos encuentro una calma que no encuentro en ningún otro lugar.',
-    'Tu compañía. Podemos pasar horas conversando, y siempre me quedo con ganas de más.',
+    'Tu compañía. Llegaste a llenar un espacio en mi vida que siempre había sido tuyo.',
     'Tu corazón. Amas con una entrega que me inspira a ser mejor cada día.',
   ],
 
