@@ -166,7 +166,7 @@ export const scene03LosAnos: SceneModule = {
     const summary = document.createElement('p');
     summary.className = 'scene__message anos-intro__summary';
     summary.textContent =
-      'Estas son algunas de las fotos que tenemos juntos y muchísimos momentos felices. Toca cada año para encenderlo.';
+      'Cada año a tu lado ha dejado una luz encendida en mí. Toca cada uno para volver a vivirlo.';
     introInner.append(heading, summary);
     intro.append(introInner);
     const garland = attachGarland(intro);

@@ -409,7 +409,7 @@ export const scene07NuestroArbol: SceneModule = {
         starBtn.dataset.lit = 'false';
         starBtn.setAttribute('aria-label', 'Toca la estrella para encender el árbol');
       } else {
-        promptEl.textContent = 'Vamos a decorarlo con nuestras fotos.';
+        promptEl.textContent = 'Vamos a llenarlo de todo lo que hemos vivido.';
         starBtn.hidden = true;
       }
     }
