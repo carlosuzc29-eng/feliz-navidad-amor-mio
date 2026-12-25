@@ -2247,7 +2247,7 @@ export const content: ContenidoHistoria = {
 
   cierre: {
     mensaje:
-      'Cada una de estas luces es un momento que la vida nos regaló juntos. Que vengan muchas Navidades más a tu lado. Te amo, Andrea Valentina.',
+      'Cada una de estas luces es un momento que la vida nos regaló juntos. Que vengan muchas Navidades más a tu lado. Te amo, mi amor.',
     sorpresa:
       'Vale por una cita especial. Tú eliges el lugar y yo me encargo de todo lo demás. Puedes usarlo cuando quieras.',
   },
