@@ -2214,7 +2214,7 @@ export const content: ContenidoHistoria = {
     titulo: 'Timba',
     subtitulo: 'El más consentido de la familia',
     texto:
-      'Timba nos llenó la vida de ternura. Con él somos una familia, y ningún paseo se siente igual si no está con nosotros.\n\nMe derrite ver cómo lo abrazas y cómo te busca. Ahí, en ustedes dos, está todo lo que quiero cuidar siempre.',
+      'Timba nos llenó la vida de ternura. Con él somos una familia, y ningún paseo se siente igual si no está con nosotros.',
     boton: 'Toca la huellita',
     mensajeHuella: '¡Timba también te desea una feliz Navidad!',
     fotos: [
