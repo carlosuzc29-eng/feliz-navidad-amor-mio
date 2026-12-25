@@ -2233,16 +2233,16 @@ export const content: ContenidoHistoria = {
   carta: {
     parrafos: [
       'Amor mío:',
-      '# Te amé cuando apenas aprendíamos a vivir, y hoy te amo con la certeza de quien por fin volvió a casa.',
-      'Si alguien les hubiera susurrado a aquellos muchachos de 2016 que diez años después volveríamos a mirarnos así, quizá no habrían sabido cómo sostener tanta dicha. La vida nos separó, pasaron estaciones enteras en silencio, y sin embargo lo nuestro nunca se extinguió: se quedó esperando, como una brasa quieta que el tiempo no supo apagar.',
+      '# Te amé cuando apenas aprendíamos a vivir, y hoy te amo con la certeza de elegirte cada día.',
+      'Si alguien les hubiera susurrado a aquellos muchachos de 2016 que diez años después volveríamos a mirarnos así, quizá no habrían sabido cómo sostener tanta dicha. La vida nos separó y pasaron años enteros lejos el uno del otro, y sin embargo lo nuestro nunca se extinguió: se quedó esperando, como una brasa quieta que el tiempo no supo apagar.',
       'Volver a encontrarte fue descubrir que el corazón tiene memoria propia. Gracias por abrirme de nuevo la puerta de tu alma, por sostenerme cuando me faltan las palabras y por creer en mí incluso en las horas en que la duda me pesa.',
-      'Me conmueve profundamente la mujer en la que floreciste: tu nobleza sin ruido, la valentía con la que conquistas tus sueños y esa luz tan tuya que vuelve más amable todo lo que toca. Mirarte vivir y crecer a mi lado es el privilegio más grande de mis días.',
-      '# Porque ya conocí el silencio de un mundo sin ti, hoy te cuido como al milagro más verdadero de mi vida.',
+      'Me conmueve profundamente la mujer en la que floreciste: tu nobleza, tu fuerza y la valentía con la que conquistas tus sueños. Mirarte vivir y crecer a mi lado es el privilegio más grande de mis días.',
+      '# Porque ya conocí el silencio de un mundo sin ti, hoy te quiero cuidar como al milagro más verdadero de mi vida.',
       'Quiero ser el refugio donde descanses cuando el día pese, la risa que te despierte por las mañanas y la mano que no te suelte nunca. Quiero recorrer contigo los caminos que aún no conocemos, cuidar a Timba a nuestro lado, levantar nuestro hogar y descubrir juntos cómo se vuelve plateado el tiempo.',
       'Esta Nochebuena no le pido nada al cielo. Todo lo que alguna vez busqué, todo lo que le da sentido a mis días, ya tiene tu nombre y respira a mi lado.',
-      'Feliz Navidad, mi Andrea Valentina. Te amo hoy, mañana y en cada vida donde volvamos a encontrarnos.',
+      'Feliz Navidad, mi vida. Te amo hoy, mañana y en cada vida donde volvamos a encontrarnos.',
     ],
-    firma: 'Siempre tuyo,\nCarlos',
+    firma: 'Eternamente siempre,\nCarlos',
   },
 
   cierre: {
