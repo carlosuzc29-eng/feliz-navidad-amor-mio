@@ -157,7 +157,7 @@ export const content: ContenidoHistoria = {
       anio: 2022,
       titulo: 'Donde volvimos a empezar',
       mensaje:
-        'Ya no éramos los mismos muchachos de 2016. Habíamos crecido, cada uno por su lado, pero bastó volver a estar cerca para entender que lo que sentíamos seguía vivo.\n\nVolvimos poco a poco, con más madurez y con el corazón abierto. Y ese año comprendí que hay amores que no terminan, solo esperan su momento.',
+        'Ya no éramos los mismos chamos de 2016. Habíamos crecido, cada uno por su lado, pero bastó volver a estar cerca para entender que lo que sentíamos seguía vivo.\n\nVolvimos poco a poco, con más madurez y con el corazón abierto. Y ese año comprendí que hay amores que no terminan, solo esperan su momento.',
       fotoPrincipal: '2022/foto-05.webp',
       fotos: [
         {
@@ -860,7 +860,7 @@ export const content: ContenidoHistoria = {
       anio: 2024,
       titulo: 'Contigo encontré mi hogar',
       mensaje:
-        'Este año entendí que la vida no nos juntó de nuevo por casualidad. Cada risa, cada abrazo y hasta cada lágrima nos fue uniendo más, y aquel amor de muchachos se convirtió en un amor más fuerte y más maduro, de esos que se quedan para siempre.\n\nA tu lado encontré mi paz, mi alegría y mi hogar. Y desde entonces, cuando pienso en mi futuro, siempre estás tú.',
+        'Este año entendí que la vida no nos juntó de nuevo por casualidad. Cada risa, cada abrazo y hasta cada lágrima nos fue uniendo más, y aquel amor de chamos se convirtió en un amor más fuerte y más maduro, de esos que se quedan para siempre.\n\nA tu lado encontré mi paz, mi alegría y mi hogar. Y desde entonces, cuando pienso en mi futuro, siempre estás tú.',
       fotoPrincipal: '2024/foto-29.webp',
       fotos: [
         {
@@ -2234,7 +2234,7 @@ export const content: ContenidoHistoria = {
     parrafos: [
       'Amor mío:',
       '# Te amé cuando apenas aprendíamos a vivir, y hoy te amo con la certeza de elegirte cada día.',
-      'Si alguien les hubiera susurrado a aquellos muchachos de 2016 que diez años después volveríamos a mirarnos así, quizá no habrían sabido cómo sostener tanta dicha. La vida nos separó y pasaron años enteros lejos el uno del otro, y sin embargo lo nuestro nunca se extinguió: se quedó esperando, como una brasa quieta que el tiempo no supo apagar.',
+      'Si alguien les hubiera susurrado a aquellos chamos de 2016 que diez años después volveríamos a mirarnos así, quizá no habrían sabido cómo sostener tanta dicha. La vida nos separó y pasaron años enteros lejos el uno del otro, y sin embargo lo nuestro nunca se extinguió: se quedó esperando, como una brasa quieta que el tiempo no supo apagar.',
       'Volver a encontrarte fue descubrir que el corazón tiene memoria propia. Gracias por abrirme de nuevo la puerta de tu alma, por sostenerme cuando me faltan las palabras y por creer en mí incluso en las horas en que la duda me pesa.',
       'Me conmueve profundamente la mujer en la que floreciste: tu nobleza, tu fuerza y la valentía con la que conquistas tus sueños. Mirarte vivir y crecer a mi lado es el privilegio más grande de mis días.',
       '# Porque ya conocí el silencio de un mundo sin ti, hoy te quiero cuidar como al milagro más verdadero de mi vida.',
